@@ -294,7 +294,8 @@ if ( ! function_exists( 'sk_fs' ) ) {
 					'has_paid_plans' => false,
 					'menu'           => array(
 						'slug'       => 'analogwp_templates',
-						'first-path' => 'admin.php?page=analog_onboarding&from=freemius',
+						// After opt-in or skip; the wizard has already run on activation.
+						'first-path' => 'admin.php?page=analogwp_templates',
 						'account'    => false,
 						'support'    => false,
 						'contact'    => false,

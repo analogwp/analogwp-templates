@@ -290,7 +290,7 @@ class Onboarding {
 				</div>
 				<div class="entry-footer">
 					<div class="prev">
-						<a href="<?php echo esc_url( admin_url( 'admin.php?page=ang-settings' ) ); ?>"><?php esc_html_e( 'Skip wizard', 'analogwp-templates' ); ?></a>
+						<a href="<?php echo esc_url( admin_url( 'admin.php?page=analogwp_templates' ) ); ?>"><?php esc_html_e( 'Skip wizard', 'analogwp-templates' ); ?></a>
 					</div>
 					<div class="next <?php echo $finished ? esc_attr( 'hidden' ) : ''; ?>">
 						<button id="start-onboarding" class="button btn-primary"><?php esc_html_e( 'Apply', 'analogwp-templates' ); ?></button>
@@ -298,7 +298,7 @@ class Onboarding {
 					<div class="next-success <?php echo ! $finished ? esc_attr( 'hidden' ) : ''; ?>">
 						<input type="hidden" name="action" value="analog_elementor_new_post">
 						<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'analog_elementor_new_post_action' ) ); ?>">
-						<a href="<?php echo esc_url( admin_url( 'index.php' ) ); ?>" class="button btn-secondary"><?php esc_html_e( 'Go to Dashboard', 'analogwp-templates' ); ?></a>
+						<a href="<?php echo esc_url( admin_url( 'admin.php?page=analogwp_templates' ) ); ?>" class="button btn-secondary"><?php esc_html_e( 'Go to Library', 'analogwp-templates' ); ?></a>
 						<button type="submit" class="button btn-primary"><?php esc_html_e( 'Open a new template', 'analogwp-templates' ); ?></button>
 					</div>
 				</div>
