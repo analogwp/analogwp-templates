@@ -142,6 +142,7 @@ The Version Control settings ask the WordPress.org plugin directory for the list
 * New: Notice about the cloud library retiring on 31 May 2027
 * Improvement: Library now loads directly from preview.analogwp.com
 * Improvement: Google Fonts list ships with the plugin instead of downloading daily
+* Improvement: Setup wizard now ends in the Library, keeps your theme unless it's a default one, and reports failed steps
 * Fix: Role restrictions now also apply to library imports through the REST API
 * Fix: "Deactivate SK Panels" now also hides the Shadows panel
 * Removed: Usage data tracking, Starter Kits section, licensing and upgrade prompts

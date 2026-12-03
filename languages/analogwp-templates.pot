@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T12:16:45+00:00\n"
+"POT-Creation-Date: 2026-12-03T14:41:25+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
 "X-Domain: analogwp-templates\n"
@@ -39,12 +39,12 @@ msgstr ""
 
 #. translators: %s: version number
 #: analogwp-templates.php:90
-#: analogwp-templates.php:327
+#: analogwp-templates.php:335
 msgid "Style Kit for Elementor requires PHP version %s"
 msgstr ""
 
 #: analogwp-templates.php:91
-#: analogwp-templates.php:328
+#: analogwp-templates.php:336
 msgid "Error Activating"
 msgstr ""
 
@@ -291,7 +291,7 @@ msgid "The latest Style Kits version works best with flexbox containers. We will
 msgstr ""
 
 #: inc/class-onboarding.php:125
-msgid "Container feature is now active"
+msgid "Elementor Container feature is active"
 msgstr ""
 
 #: inc/class-onboarding.php:126
@@ -330,32 +330,32 @@ msgstr ""
 msgid "Failed to install and activate Hello Elementor"
 msgstr ""
 
-#: inc/class-onboarding.php:168
+#: inc/class-onboarding.php:169
 msgid "Import a starter theme style preset"
 msgstr ""
 
-#: inc/class-onboarding.php:169
+#: inc/class-onboarding.php:170
 msgid "Use a basic Style Kit as your starting point. This will replace your site’s default kit but you can always revert back to it later."
 msgstr ""
 
-#: inc/class-onboarding.php:170
+#: inc/class-onboarding.php:171
 msgid "A theme style preset \"Style Kit: Base\" has been imported"
 msgstr ""
 
-#: inc/class-onboarding.php:171
+#: inc/class-onboarding.php:172
 msgid "Failed to import a kit"
 msgstr ""
 
-#: inc/class-onboarding.php:229
+#: inc/class-onboarding.php:230
 msgid "Docs"
 msgstr ""
 
-#: inc/class-onboarding.php:233
+#: inc/class-onboarding.php:234
 msgid "Setup Elementor properly for a seamless Style Kits Experience."
 msgstr ""
 
 #. translators: %s: Link text
-#: inc/class-onboarding.php:233
+#: inc/class-onboarding.php:234
 #: inc/elementor/class-ang-action.php:121
 #: inc/elementor/class-typography.php:1042
 #: inc/elementor/class-typography.php:1924
@@ -373,37 +373,41 @@ msgstr ""
 msgid "Learn more"
 msgstr ""
 
-#: inc/class-onboarding.php:234
+#: inc/class-onboarding.php:235
 msgid "Looks like you have everything in place."
 msgstr ""
 
-#: inc/class-onboarding.php:293
+#: inc/class-onboarding.php:236
+msgid "Some steps couldn’t be completed. You can try them again later with Restart wizard in Style Kits > Settings."
+msgstr ""
+
+#: inc/class-onboarding.php:295
 msgid "Skip wizard"
 msgstr ""
 
-#: inc/class-onboarding.php:296
+#: inc/class-onboarding.php:298
 #: inc/elementor/kit/Kits_List_Table.php:361
 #: inc/elementor/kit/Kits_List_Table.php:398
 msgid "Apply"
 msgstr ""
 
-#: inc/class-onboarding.php:301
-msgid "Go to Dashboard"
+#: inc/class-onboarding.php:303
+msgid "Go to Library"
 msgstr ""
 
-#: inc/class-onboarding.php:302
+#: inc/class-onboarding.php:304
 msgid "Open a new template"
 msgstr ""
 
-#: inc/class-onboarding.php:572
+#: inc/class-onboarding.php:574
 msgid "Style Kit: Test Page"
 msgstr ""
 
-#: inc/class-onboarding.php:596
+#: inc/class-onboarding.php:598
 msgid "Permission denied."
 msgstr ""
 
-#: inc/class-onboarding.php:608
+#: inc/class-onboarding.php:610
 msgid "Oops, something went wrong at action: "
 msgstr ""
 
