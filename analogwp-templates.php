@@ -310,6 +310,13 @@ if ( ! function_exists( 'sk_fs' ) ) {
 
 	// Init Freemius.
 	sk_fs();
+	// Style Kits logo on the opt-in screen instead of Freemius's generic icon.
+	sk_fs()->add_filter(
+		'plugin_icon',
+		static function () {
+			return ANG_PLUGIN_DIR . 'assets/img/analog.svg';
+		}
+	);
 	// Signal that SDK was initiated.
 	do_action( 'sk_fs_loaded' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 }
