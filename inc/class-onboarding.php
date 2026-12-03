@@ -232,6 +232,7 @@ class Onboarding {
 				<div class="content-wrapper">
 					<p class="short-description description-todo <?php echo $finished ? esc_attr( 'hidden' ) : ''; ?>"><?php esc_html_e( 'Setup Elementor properly for a seamless Style Kits Experience.', 'analogwp-templates' ); ?> <a href="https://analogwp.com/docs/the-setup-wizard/" target="_blank"><?php esc_html_e( 'Learn more', 'analogwp-templates' ); ?></a></p>
 					<p class="short-description description-success <?php echo ! $finished ? esc_attr( 'hidden' ) : ''; ?>"><?php esc_html_e( 'Looks like you have everything in place.', 'analogwp-templates' ); ?></p>
+					<p class="short-description description-failed hidden"><?php esc_html_e( 'Some steps couldn’t be completed. You can try them again later with Restart wizard in Style Kits > Settings.', 'analogwp-templates' ); ?></p>
 					<div class="steps-wrapper">
 						<?php
 						foreach ( $steps as $step ) :
