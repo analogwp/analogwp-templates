@@ -273,6 +273,10 @@ final class Plugin {
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			require_once ANG_PLUGIN_DIR . 'inc/cli/commands.php';
 		}
+
+		// Features formerly in Style Kits Pro.
+		require_once ANG_PLUGIN_DIR . 'inc/pro/class-features.php';
+		\Analog\Pro\Features::load();
 	}
 
 	/**
