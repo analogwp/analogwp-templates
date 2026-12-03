@@ -36,6 +36,10 @@ define( 'ANG_PLUGIN_URL', plugin_dir_url( ANG_PLUGIN_FILE ) );
 define( 'ANG_PLUGIN_DIR', plugin_dir_path( ANG_PLUGIN_FILE ) );
 define( 'ANG_PLUGIN_BASE', plugin_basename( ANG_PLUGIN_FILE ) );
 
+// Style Kits Pro is now part of this plugin: stop and retire the old add-on.
+require_once ANG_PLUGIN_DIR . 'inc/pro/class-legacy-pro.php';
+\Analog\Pro\Legacy_Pro::register();
+
 /**
  * Handles plugin activation.
  *
