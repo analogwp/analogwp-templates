@@ -59,6 +59,8 @@ final class Sunset {
 	/**
 	 * Show on the Dashboard, Plugins and Style Kits screens, to admins.
 	 *
+	 * Not on the Library page, which shows the same message in its own banner.
+	 *
 	 * @param string $hook_suffix Current admin screen hook.
 	 * @return bool
 	 */
@@ -73,7 +75,6 @@ final class Sunset {
 		}
 
 		return in_array( $hook_suffix, array( 'index.php', 'plugins.php' ), true )
-			|| 'toplevel_page_analogwp_templates' === $hook_suffix
 			|| 0 === strpos( $hook_suffix, 'style-kits_page_' );
 	}
 
