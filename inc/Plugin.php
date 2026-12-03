@@ -260,8 +260,6 @@ final class Plugin {
 		require_once ANG_PLUGIN_DIR . 'inc/class-analog-importer.php';
 		require_once ANG_PLUGIN_DIR . 'inc/elementor/Google_Fonts.php';
 		require_once ANG_PLUGIN_DIR . 'inc/class-elementor.php';
-		require_once ANG_PLUGIN_DIR . 'inc/class-tracker.php';
-		require_once ANG_PLUGIN_DIR . 'inc/class-cron.php';
 
 		require_once ANG_PLUGIN_DIR . 'inc/elementor/Reset_Default_Style_Trait.php';
 		require_once ANG_PLUGIN_DIR . 'inc/elementor/trait-document.php';
