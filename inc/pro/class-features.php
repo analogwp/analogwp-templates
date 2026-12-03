@@ -24,8 +24,9 @@ final class Features {
 	 * @return void
 	 */
 	public static function load() {
-		// Old Style Kits Pro already booted in this request; don't register everything twice.
-		if ( class_exists( '\AnalogPRO\Plugin', false ) ) {
+		// Old Style Kits Pro is still set to boot (or already booted) in this request,
+		// e.g. a build Legacy_Pro::stop() didn't catch; let it run alone until it is deactivated.
+		if ( has_action( 'plugins_loaded', 'ang_pro_load_plugin' ) || class_exists( '\AnalogPRO\Plugin', false ) ) {
 			return;
 		}
 
