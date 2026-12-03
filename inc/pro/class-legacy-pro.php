@@ -90,11 +90,25 @@ final class Legacy_Pro {
 
 		deactivate_plugins( $plugin, true, $network );
 
+		// Pro's Freemius adds links (e.g. "Activate License") later in this admin_init; drop them after it runs.
+		add_action( 'admin_init', array( __CLASS__, 'remove_action_links' ), PHP_INT_MAX );
+
 		if ( $network ) {
 			update_site_option( self::NOTICE_OPTION, 1 );
 		} else {
 			update_option( self::NOTICE_OPTION, 1, false );
 		}
+	}
+
+	/**
+	 * Keep only WordPress's own links (Activate, Delete) on the Pro row for the
+	 * request that deactivated it, since Pro's code already loaded in that request.
+	 *
+	 * @return void
+	 */
+	public static function remove_action_links() {
+		remove_all_filters( 'plugin_action_links_' . ANG_PRO_PLUGIN_BASE );
+		remove_all_filters( 'network_admin_plugin_action_links_' . ANG_PRO_PLUGIN_BASE );
 	}
 
 	/**
