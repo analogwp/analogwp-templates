@@ -3,7 +3,7 @@ Contributors: analogwp, lushkant, johnpixle, mauryaratan
 Requires at least: 6.6
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 2.7.0
+Stable tag: 2.8.0
 Tags: elementor, patterns, global styles, elementor addons, design system
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -51,15 +51,12 @@ Style Kits for Elementor adds a set of extra UI controls to Theme Styles editor,
 - Outer Section Padding
 - Column Gaps
 - Text Sizes
-
-### Boost your Elementor design workflow with Style Kits Pro
-
-- **Unlimited access** to all container-based patterns
-- **Unlimited access** to all theme style presets
-- **Unlimited access** to all global design controls
+- Form controls
+- Kit Switcher widget and Style Kit colors dynamic tag
 - **User Role** management to hide Style Kits from your clients
 - **Cleanup tools** to help you clean layouts from inline styles
-- Many more PRO features and tools to improve your workflow
+
+Every pattern, theme style preset and design control is included.
 
 ### Meet Delta, from the Style Kits team
 
@@ -111,20 +108,15 @@ We offer high-level support for all Style Kits users. Reach out to https://analo
 
 This plugin connects to the services below.
 
-= AnalogWP (analogwp.com) =
-Provides the Style Kits, patterns, templates and starter kits library. The plugin sends your site URL and plugin version, plus your license key if you have one, when it loads or syncs the library and when you import an item.
+= AnalogWP (preview.analogwp.com, preview-media.analogwp.com, ss.analogwp.com) =
+preview.analogwp.com provides the Style Kits, patterns and templates library until 31 May 2027. The plugin sends your site URL and plugin version when it loads or syncs the library and when you import an item. From 1 June 2027 the plugin no longer contacts it.
 
-If you opt in to Usage Data Tracking under Style Kits > Settings > Misc (off by default), it also sends your site language, admin email, WordPress version, site URL, plugin version and template import history once a week.
+While you browse the library, your browser loads preview images and live previews from preview.analogwp.com, preview-media.analogwp.com and ss.analogwp.com.
 
 [Terms](https://analogwp.com/terms-and-conditions/) and [privacy policy](https://analogwp.com/privacy-policy/).
 
-= GitHub (raw.githubusercontent.com) =
-Serves the list of Google Fonts names offered in Elementor. The plugin requests this file about once a day from your server and sends no site data beyond the request itself.
-
-[Terms](https://docs.github.com/site-policy/github-terms/github-terms-of-service) and [privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
-
 = Freemius (freemius.com) =
-Handles plugin licensing, the optional opt-in, and support requests. If you opt in or activate a license, Freemius receives your site URL, admin name and email, and WordPress, PHP and plugin versions. The opt-in can be skipped.
+Handles the optional usage opt-in. If you opt in, Freemius receives your site URL, admin name and email, and WordPress, PHP and plugin versions. The opt-in can be skipped.
 
 [Terms](https://freemius.com/terms/) and [privacy policy](https://freemius.com/privacy/).
 
@@ -143,6 +135,17 @@ The Version Control settings ask the WordPress.org plugin directory for the list
 6. Container spacing presets
 
 == Changelog ==
+
+= 2.8.0 =
+* New: All Style Kits Pro features are now included in Style Kits: extra color, font and shadow tabs, accent background, form controls, container spacing, Kit Switcher widget, Style Kit colors dynamic tag, User Roles, panel management and cleanup tools
+* New: Every template, pattern and Style Kit in the library is free to import
+* New: Style Kits Pro is deactivated automatically when this version is active; you can delete it
+* New: Notice about the cloud library retiring on 31 May 2027
+* Improvement: Library now loads directly from preview.analogwp.com
+* Improvement: Google Fonts list ships with the plugin instead of downloading daily
+* Fix: Role restrictions now also apply to library imports through the REST API
+* Fix: "Deactivate SK Panels" now also hides the Shadows panel
+* Removed: Usage data tracking, Starter Kits section, licensing and upgrade prompts
 
 = 2.7.0 =
 * New: Introducing Delta, from the Style Kits team, in the settings sidebar
