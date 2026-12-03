@@ -19,6 +19,8 @@ Power-up your Elementor workflow with global theme style presets, container-base
 
 Style Kits creates the foundation for a design framework that will help you create better, more consistent websites with Elementor.
 
+**Please note:** The Style Kits cloud library (patterns, templates and theme style presets) is available until 31 May 2027. Anything you import stays on your site, and all the global design controls keep working after that date.
+
 ### Library of Theme Style Presets
 
 Get an unfair design advantage by importing read-made theme style presets for pre-configured  typography, colors, spacing and more. Give your Elementor website a completely different look in just a few clicks.
