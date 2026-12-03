@@ -47,6 +47,7 @@ class Database_Upgrader {
 			'2.2.1' => 'upgrade_2_2_1',
 			'2.3.2' => 'upgrade_2_3_2',
 			'2.7.0' => 'upgrade_2_7',
+			'2.8.0' => 'upgrade_2_8',
 		);
 
 		$version = get_option( self::OPTION, '0.0.0' );
@@ -244,5 +245,24 @@ class Database_Upgrader {
 		foreach ( $kits as $kit_id ) {
 			Manager::remove_site_settings( $kit_id );
 		}
+	}
+
+	/**
+	 * Migrations for v2.8.0.
+	 *
+	 * @since 2.8.0
+	 *
+	 * @return void
+	 */
+	protected function upgrade_2_8() {
+		// Usage tracking was removed.
+		wp_clear_scheduled_hook( 'analog/tracker/send_event' );
+		delete_option( 'ang_data_collection' );
+		Options::get_instance()->delete( 'ang_data_collection' );
+
+		// Licensing was removed; every feature and library item is now free.
+		Options::get_instance()->delete( 'ang_license_key' );
+		Options::get_instance()->delete( 'ang_license_key_status' );
+		delete_transient( 'ang_license_message' );
 	}
 }
