@@ -2,21 +2,21 @@
 # This file is distributed under the GPL2.
 msgid ""
 msgstr ""
-"Project-Id-Version: Style Kits for Elementor 2.7.0\n"
+"Project-Id-Version: Style Kits for Elementor 2.8.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/analogwp-templates\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-30T19:52:38+00:00\n"
+"POT-Creation-Date: 2026-12-03T14:41:25+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
 "X-Domain: analogwp-templates\n"
 
 #. Plugin Name of the plugin
 #: analogwp-templates.php
-#: inc/register-settings.php:32
+#: inc/register-settings.php:29
 #: inc/settings/views/html-admin-sidebar.php:25
 msgid "Style Kits for Elementor"
 msgstr ""
@@ -38,49 +38,49 @@ msgid "AnalogWP"
 msgstr ""
 
 #. translators: %s: version number
-#: analogwp-templates.php:52
-#: analogwp-templates.php:289
+#: analogwp-templates.php:90
+#: analogwp-templates.php:335
 msgid "Style Kit for Elementor requires PHP version %s"
 msgstr ""
 
-#: analogwp-templates.php:53
-#: analogwp-templates.php:290
+#: analogwp-templates.php:91
+#: analogwp-templates.php:336
 msgid "Error Activating"
 msgstr ""
 
 #. translators: %s: WordPress version
-#: analogwp-templates.php:89
+#: analogwp-templates.php:127
 msgid "Style Kits requires WordPress version %s+. Because you are using an earlier version, the plugin is currently NOT RUNNING."
 msgstr ""
 
 #. translators: %s: Minimum required Elementor version.
-#: analogwp-templates.php:125
+#: analogwp-templates.php:163
 msgid "Style Kits requires Elementor v%s or newer in order to work. Please update Elementor to the latest version."
 msgstr ""
 
 #. translators: %s: Version number.
-#: analogwp-templates.php:134
+#: analogwp-templates.php:172
 msgid "Rollback to v%s"
 msgstr ""
 
 #. translators: %s: Link to update Elementor.
-#: analogwp-templates.php:138
+#: analogwp-templates.php:176
 msgid "Update Elementor Now"
 msgstr ""
 
-#: analogwp-templates.php:202
+#: analogwp-templates.php:240
 msgid "Style Kits is not working because you need to activate the Elementor plugin."
 msgstr ""
 
-#: analogwp-templates.php:203
+#: analogwp-templates.php:241
 msgid "Activate Elementor Now"
 msgstr ""
 
-#: analogwp-templates.php:210
+#: analogwp-templates.php:248
 msgid "Style Kits is not working because you need to install the Elementor plugin."
 msgstr ""
 
-#: analogwp-templates.php:211
+#: analogwp-templates.php:249
 msgid "Install Elementor Now"
 msgstr ""
 
@@ -98,7 +98,7 @@ msgid "Get Support"
 msgstr ""
 
 #: inc/admin/Delta_Promo.php:87
-#: client/Template.js:20
+#: client/Template.js:18
 msgid "New"
 msgstr ""
 
@@ -155,126 +155,101 @@ msgstr ""
 msgid "Style Kits for Elementor Logo"
 msgstr ""
 
-#: inc/api/class-local.php:210
+#: inc/api/class-local.php:209
 msgid "Sorry, you are not allowed to import into this post."
 msgstr ""
 
-#: inc/api/class-local.php:216
-#: inc/api/class-local.php:427
-msgid "Invalid or expired license provided."
-msgstr ""
-
-#: inc/api/class-local.php:283
+#: inc/api/class-local.php:277
 msgid "Invalid ID."
 msgstr ""
 
-#: inc/api/class-local.php:414
+#: inc/api/class-local.php:408
 msgid "Sorry, you are not allowed to import templates."
 msgstr ""
 
-#: inc/api/class-local.php:498
+#: inc/api/class-local.php:486
 msgid "No options key provided."
 msgstr ""
 
-#: inc/api/class-local.php:507
-#: inc/api/class-local.php:516
+#: inc/api/class-local.php:495
+#: inc/api/class-local.php:504
 msgid "Sorry, you are not allowed to update settings."
 msgstr ""
 
-#: inc/api/class-local.php:524
+#: inc/api/class-local.php:512
 msgid "Setting updated."
 msgstr ""
 
-#: inc/api/class-local.php:583
+#: inc/api/class-local.php:571
 msgid "Invalid param(s)."
 msgstr ""
 
-#: inc/api/class-local.php:587
+#: inc/api/class-local.php:575
 msgid "Please provide a title."
 msgstr ""
 
-#: inc/api/class-local.php:591
+#: inc/api/class-local.php:579
 msgid "You are not allowed to save this Style Kit."
 msgstr ""
 
-#: inc/api/class-local.php:599
+#: inc/api/class-local.php:587
 msgid "Invalid kit settings provided."
 msgstr ""
 
-#: inc/api/class-local.php:616
+#: inc/api/class-local.php:604
 msgid "Unable to create a Kit"
 msgstr ""
 
-#: inc/api/class-local.php:622
+#: inc/api/class-local.php:610
 msgid "The new Theme Style Kit has been saved and applied on this page."
 msgstr ""
 
-#: inc/api/class-local.php:639
+#: inc/api/class-local.php:627
 msgid "Please provide a valid post ID."
 msgstr ""
 
-#: inc/api/class-local.php:643
+#: inc/api/class-local.php:631
 msgid "Invalid Post ID"
 msgstr ""
 
-#: inc/api/class-local.php:667
-#: inc/api/class-local.php:697
+#: inc/api/class-local.php:655
+#: inc/api/class-local.php:685
 msgid "You are not allowed to import Style Kits."
 msgstr ""
 
-#: inc/api/class-local.php:675
+#: inc/api/class-local.php:663
 msgid "Invalid Style Kit ID."
 msgstr ""
 
-#: inc/api/class-local.php:701
-#: inc/api/class-local.php:775
-msgid "Invalid license provided."
-msgstr ""
-
-#: inc/api/class-local.php:719
+#: inc/api/class-local.php:703
 msgid "Invalid token data returned"
 msgstr ""
 
-#: inc/api/class-local.php:737
+#: inc/api/class-local.php:721
 msgid "Invalid Block ID."
 msgstr ""
 
-#: inc/api/class-local.php:768
+#: inc/api/class-local.php:752
 msgid "You are not allowed to save blocks to the library."
 msgstr ""
 
-#: inc/class-admin-settings.php:80
+#: inc/class-admin-settings.php:79
 msgid "Your settings have been saved."
 msgstr ""
 
-#: inc/class-admin-settings.php:163
+#: inc/class-admin-settings.php:162
 msgid "The changes you made will be lost if you navigate away from this page."
 msgstr ""
 
-#: inc/class-admin-settings.php:164
-msgid "Template Kit file downloaded."
-msgstr ""
-
-#: inc/class-admin-settings.php:165
-msgid "Import it into Elementor"
-msgstr ""
-
-#: inc/class-admin-settings.php:604
-#: inc/class-admin-settings.php:669
+#: inc/class-admin-settings.php:565
+#: inc/class-admin-settings.php:630
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:231
 msgid "Toggle"
-msgstr ""
-
-#: inc/class-admin-settings.php:717
-msgid "Refresh"
 msgstr ""
 
 #: inc/class-base.php:39
 #: inc/class-base.php:49
 msgid "Something went wrong."
-msgstr ""
-
-#: inc/class-cron.php:45
-msgid "Once Weekly"
 msgstr ""
 
 #: inc/class-elementor.php:53
@@ -316,7 +291,7 @@ msgid "The latest Style Kits version works best with flexbox containers. We will
 msgstr ""
 
 #: inc/class-onboarding.php:125
-msgid "Container feature is now active"
+msgid "Elementor Container feature is active"
 msgstr ""
 
 #: inc/class-onboarding.php:126
@@ -355,83 +330,114 @@ msgstr ""
 msgid "Failed to install and activate Hello Elementor"
 msgstr ""
 
-#: inc/class-onboarding.php:163
+#: inc/class-onboarding.php:169
 msgid "Import a starter theme style preset"
 msgstr ""
 
-#: inc/class-onboarding.php:164
+#: inc/class-onboarding.php:170
 msgid "Use a basic Style Kit as your starting point. This will replace your site’s default kit but you can always revert back to it later."
 msgstr ""
 
-#: inc/class-onboarding.php:165
+#: inc/class-onboarding.php:171
 msgid "A theme style preset \"Style Kit: Base\" has been imported"
 msgstr ""
 
-#: inc/class-onboarding.php:166
+#: inc/class-onboarding.php:172
 msgid "Failed to import a kit"
 msgstr ""
 
-#: inc/class-onboarding.php:224
+#: inc/class-onboarding.php:230
 msgid "Docs"
 msgstr ""
 
-#: inc/class-onboarding.php:228
+#: inc/class-onboarding.php:234
 msgid "Setup Elementor properly for a seamless Style Kits Experience."
 msgstr ""
 
 #. translators: %s: Link text
-#: inc/class-onboarding.php:228
+#: inc/class-onboarding.php:234
 #: inc/elementor/class-ang-action.php:121
 #: inc/elementor/class-typography.php:1042
-#: inc/elementor/class-typography.php:1927
+#: inc/elementor/class-typography.php:1924
 #: inc/elementor/kit/Kits_List_Table.php:384
 #: inc/elementor/sections/background-color-classes.php:71
 #: inc/elementor/sections/background-color-classes.php:162
+#: inc/pro/elementor/sections/global-form.php:75
+#: inc/pro/elementor/sections/global-form.php:140
+#: inc/pro/elementor/sections/global-form.php:199
+#: inc/pro/settings/manage-sk-panels.php:57
+#: inc/pro/settings/role-manager.php:52
 #: inc/settings/class-settings-experiments.php:48
-#: inc/settings/class-settings-general.php:144
 #: inc/upgrade-functions.php:119
-#: client/stylekits/stylekits.js:225
+#: client/stylekits/stylekits.js:224
 msgid "Learn more"
 msgstr ""
 
-#: inc/class-onboarding.php:229
+#: inc/class-onboarding.php:235
 msgid "Looks like you have everything in place."
 msgstr ""
 
-#: inc/class-onboarding.php:288
+#: inc/class-onboarding.php:236
+msgid "Some steps couldn’t be completed. You can try them again later with Restart wizard in Style Kits > Settings."
+msgstr ""
+
+#: inc/class-onboarding.php:295
 msgid "Skip wizard"
 msgstr ""
 
-#: inc/class-onboarding.php:291
+#: inc/class-onboarding.php:298
 #: inc/elementor/kit/Kits_List_Table.php:361
 #: inc/elementor/kit/Kits_List_Table.php:398
 msgid "Apply"
 msgstr ""
 
-#: inc/class-onboarding.php:296
-msgid "Go to Dashboard"
+#: inc/class-onboarding.php:303
+msgid "Go to Library"
 msgstr ""
 
-#: inc/class-onboarding.php:297
+#: inc/class-onboarding.php:304
 msgid "Open a new template"
 msgstr ""
 
-#: inc/class-onboarding.php:563
+#: inc/class-onboarding.php:574
 msgid "Style Kit: Test Page"
 msgstr ""
 
-#: inc/class-onboarding.php:587
+#: inc/class-onboarding.php:598
 msgid "Permission denied."
 msgstr ""
 
-#: inc/class-onboarding.php:599
+#: inc/class-onboarding.php:610
 msgid "Oops, something went wrong at action: "
 msgstr ""
 
 #: inc/class-quick-edit.php:101
 #: inc/class-quick-edit.php:155
 #: inc/elementor/class-post-type.php:37
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:314
 msgid "Style Kit"
+msgstr ""
+
+#. translators: %s: date the cloud library was retired.
+#: inc/class-sunset.php:103
+#: inc/pro/class-legacy-pro.php:160
+msgid "The Style Kits cloud library was retired on %s."
+msgstr ""
+
+#. translators: %s: date the cloud library is retired.
+#: inc/class-sunset.php:110
+#: inc/pro/class-legacy-pro.php:164
+msgid "The Style Kits cloud library will be retired on %s."
+msgstr ""
+
+#: inc/class-sunset.php:122
+#: inc/pro/class-legacy-pro.php:174
+msgid "Your imported templates, blocks, patterns and Style Kits keep working."
+msgstr ""
+
+#: inc/class-sunset.php:125
+#: inc/pro/class-legacy-pro.php:177
+msgid "Until then you can keep importing templates, blocks, patterns and Style Kits. Anything you've already imported stays on your site and keeps working after that date."
 msgstr ""
 
 #: inc/Core/SVGs/Allow.php:95
@@ -532,7 +538,8 @@ msgstr ""
 #: inc/elementor/class-typography.php:667
 #: inc/elementor/class-typography.php:1030
 #: inc/elementor/kit/tabs/Theme_Style_Kits.php:46
-#: inc/register-settings.php:33
+#: inc/pro/elementor/Elementor.php:54
+#: inc/register-settings.php:30
 msgid "Style Kits"
 msgstr ""
 
@@ -633,6 +640,7 @@ msgstr ""
 #: inc/elementor/class-typography.php:713
 #: inc/elementor/class-typography.php:766
 #: inc/elementor/class-typography.php:827
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:228
 msgid "Learn more."
 msgstr ""
 
@@ -653,6 +661,8 @@ msgid "Secondary Accent"
 msgstr ""
 
 #: inc/elementor/class-colors.php:385
+#: inc/pro/elementor/tags/Kit_Colors_Tag.php:52
+#: inc/pro/settings/manage-sk-panels.php:73
 msgid "Style Kit Colors"
 msgstr ""
 
@@ -662,15 +672,15 @@ msgstr ""
 
 #: inc/elementor/class-colors.php:396
 #: inc/elementor/class-typography.php:425
-#: inc/elementor/class-typography.php:1624
-#: inc/settings/class-settings-general.php:70
-#: inc/settings/class-settings-general.php:99
-#: inc/settings/class-settings-general.php:110
+#: inc/elementor/class-typography.php:1621
+#: inc/settings/class-settings-general.php:68
+#: inc/settings/class-settings-general.php:97
+#: inc/settings/class-settings-general.php:108
 msgid "Read more"
 msgstr ""
 
 #: inc/elementor/class-colors.php:412
-#: inc/elementor/class-typography.php:1640
+#: inc/elementor/class-typography.php:1637
 msgid "1-16"
 msgstr ""
 
@@ -712,7 +722,7 @@ msgid "Titles"
 msgstr ""
 
 #: inc/elementor/class-colors.php:530
-#: inc/elementor/class-typography.php:1822
+#: inc/elementor/class-typography.php:1819
 msgid "Normal text"
 msgstr ""
 
@@ -747,8 +757,10 @@ msgstr ""
 #: inc/elementor/class-colors.php:610
 #: inc/elementor/class-typography.php:638
 #: inc/elementor/class-typography.php:1110
-#: inc/elementor/class-typography.php:1898
-#: inc/elementor/class-typography.php:2067
+#: inc/elementor/class-typography.php:1895
+#: inc/elementor/class-typography.php:2064
+#: inc/pro/elementor/sections/page-tools.php:33
+#: inc/pro/elementor/sections/page-tools.php:44
 msgid "Reset"
 msgstr ""
 
@@ -761,8 +773,8 @@ msgid "Templates Library"
 msgstr ""
 
 #: inc/elementor/class-finder-shortcuts.php:53
-#: inc/Plugin.php:224
-#: inc/register-settings.php:52
+#: inc/Plugin.php:222
+#: inc/register-settings.php:49
 msgid "Settings"
 msgstr ""
 
@@ -849,6 +861,7 @@ msgid "Recently Imported"
 msgstr ""
 
 #: inc/elementor/class-typography.php:275
+#: inc/pro/settings/manage-sk-panels.php:77
 msgid "Typographic Sizes"
 msgstr ""
 
@@ -868,6 +881,7 @@ msgstr ""
 #: inc/elementor/class-typography.php:307
 #: inc/elementor/class-typography.php:358
 #: inc/elementor/class-typography.php:839
+#: inc/pro/elementor/sections/global-form.php:291
 msgid "XL"
 msgstr ""
 
@@ -895,6 +909,7 @@ msgid "Text"
 msgstr ""
 
 #: inc/elementor/class-typography.php:400
+#: inc/pro/settings/manage-sk-panels.php:80
 msgid "Container Spacing"
 msgstr ""
 
@@ -915,7 +930,7 @@ msgid "No Padding Styles"
 msgstr ""
 
 #: inc/elementor/class-typography.php:462
-#: inc/elementor/class-typography.php:1939
+#: inc/elementor/class-typography.php:1936
 msgid "1-8"
 msgstr ""
 
@@ -969,6 +984,7 @@ msgstr ""
 
 #: inc/elementor/class-typography.php:695
 #: inc/elementor/class-typography.php:1178
+#: inc/pro/elementor/sections/global-form.php:355
 msgid "Normal"
 msgstr ""
 
@@ -1023,6 +1039,7 @@ msgid "Sets the default space between widgets, overrides the default value set i
 msgstr ""
 
 #: inc/elementor/class-typography.php:815
+#: inc/pro/settings/manage-sk-panels.php:76
 msgid "Button Sizes"
 msgstr ""
 
@@ -1031,22 +1048,28 @@ msgid "Define the default styles for every button size."
 msgstr ""
 
 #: inc/elementor/class-typography.php:835
+#: inc/pro/elementor/sections/global-form.php:287
 msgid "XS"
 msgstr ""
 
 #: inc/elementor/class-typography.php:836
+#: inc/pro/elementor/sections/global-form.php:288
 msgid "S"
 msgstr ""
 
 #: inc/elementor/class-typography.php:837
+#: inc/pro/elementor/sections/global-form.php:289
 msgid "M"
 msgstr ""
 
 #: inc/elementor/class-typography.php:838
+#: inc/pro/elementor/sections/global-form.php:290
 msgid "L"
 msgstr ""
 
 #: inc/elementor/class-typography.php:851
+#: inc/pro/elementor/sections/global-form.php:345
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:583
 msgid "Typography"
 msgstr ""
 
@@ -1058,6 +1081,10 @@ msgstr ""
 #: inc/elementor/class-typography.php:935
 #: inc/elementor/sections/background-color-classes.php:95
 #: inc/elementor/sections/background-color-classes.php:186
+#: inc/pro/elementor/sections/background-color-classes.php:70
+#: inc/pro/elementor/sections/global-form.php:409
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:649
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:849
 msgid "Text Color"
 msgstr ""
 
@@ -1065,11 +1092,20 @@ msgstr ""
 #: inc/elementor/class-typography.php:946
 #: inc/elementor/sections/background-color-classes.php:80
 #: inc/elementor/sections/background-color-classes.php:171
+#: inc/pro/elementor/sections/background-color-classes.php:56
+#: inc/pro/elementor/sections/global-form.php:420
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:487
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:535
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:661
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:861
 msgid "Background Color"
 msgstr ""
 
 #: inc/elementor/class-typography.php:914
 #: inc/elementor/class-typography.php:973
+#: inc/pro/elementor/sections/global-form.php:447
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:455
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:718
 msgid "Border Radius"
 msgstr ""
 
@@ -1078,6 +1114,10 @@ msgid "Hover Styling"
 msgstr ""
 
 #: inc/elementor/class-typography.php:986
+#: inc/pro/elementor/sections/global-form.php:324
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:363
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:673
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:873
 msgid "Padding"
 msgstr ""
 
@@ -1102,6 +1142,7 @@ msgid "Set your Global Style Kit here"
 msgstr ""
 
 #: inc/elementor/class-typography.php:1099
+#: inc/pro/settings/manage-sk-panels.php:81
 msgid "Manage Style Kit"
 msgstr ""
 
@@ -1139,18 +1180,18 @@ msgid "Spacing Preset"
 msgstr ""
 
 #: inc/elementor/class-typography.php:1291
-#: inc/elementor/class-typography.php:2167
-#: inc/elementor/class-typography.php:2208
-#: inc/elementor/class-typography.php:2294
-#: inc/elementor/class-typography.php:2335
-#: inc/elementor/class-typography.php:2383
-#: inc/elementor/class-typography.php:2451
-#: inc/elementor/class-typography.php:2491
+#: inc/elementor/class-typography.php:2164
+#: inc/elementor/class-typography.php:2205
+#: inc/elementor/class-typography.php:2291
+#: inc/elementor/class-typography.php:2332
+#: inc/elementor/class-typography.php:2380
+#: inc/elementor/class-typography.php:2448
+#: inc/elementor/class-typography.php:2488
 msgid "Edit in Style Kits"
 msgstr ""
 
 #: inc/elementor/class-typography.php:1322
-#: inc/elementor/class-typography.php:2081
+#: inc/elementor/class-typography.php:2078
 #: inc/elementor/kit/Kits_List_Table.php:106
 msgid "None"
 msgstr ""
@@ -1160,155 +1201,158 @@ msgstr ""
 msgid "Light Background"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1328
+#: inc/elementor/class-typography.php:1325
 msgid "Accent Background"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1334
+#: inc/elementor/class-typography.php:1331
 msgid "Background presets"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1561
+#: inc/elementor/class-typography.php:1558
 msgid "Headings"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1570
+#: inc/elementor/class-typography.php:1567
 #: inc/elementor/sections/background-color-classes.php:138
 #: inc/elementor/sections/background-color-classes.php:230
+#: inc/pro/elementor/sections/background-color-classes.php:85
 msgid "Headings Color"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1583
+#: inc/elementor/class-typography.php:1580
 msgid "Headings Font"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1594
+#: inc/elementor/class-typography.php:1591
 msgid "You can set individual heading font and colors below."
 msgstr ""
 
-#: inc/elementor/class-typography.php:1613
+#: inc/elementor/class-typography.php:1610
+#: inc/pro/settings/manage-sk-panels.php:74
 msgid "Style Kit Fonts"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1623
+#: inc/elementor/class-typography.php:1620
 msgid "The Style Kit's typographic styles."
 msgstr ""
 
-#: inc/elementor/class-typography.php:1715
+#: inc/elementor/class-typography.php:1712
 msgid "Display title"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1724
+#: inc/elementor/class-typography.php:1721
 msgid "Title 1"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1733
+#: inc/elementor/class-typography.php:1730
 msgid "Title 2"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1742
+#: inc/elementor/class-typography.php:1739
 msgid "Title 3"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1751
+#: inc/elementor/class-typography.php:1748
 msgid "Title 4"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1760
+#: inc/elementor/class-typography.php:1757
 msgid "Title 5"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1769
+#: inc/elementor/class-typography.php:1766
 msgid "Title 6"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1778
+#: inc/elementor/class-typography.php:1775
 msgid "Overline / Subheader"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1804
+#: inc/elementor/class-typography.php:1801
 msgid "Display text"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1813
+#: inc/elementor/class-typography.php:1810
 msgid "Large text"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1831
+#: inc/elementor/class-typography.php:1828
 msgid "Small text"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1840
+#: inc/elementor/class-typography.php:1837
 msgid "Caption"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1849
+#: inc/elementor/class-typography.php:1846
 msgid "Button text"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1858
+#: inc/elementor/class-typography.php:1855
 msgid "Form label"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1867
+#: inc/elementor/class-typography.php:1864
 msgid "Font Style 16"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1896
+#: inc/elementor/class-typography.php:1893
 msgid "Reset labels & fonts"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1916
+#: inc/elementor/class-typography.php:1913
+#: inc/pro/settings/manage-sk-panels.php:79
 msgid "Shadows"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1926
+#: inc/elementor/class-typography.php:1923
 msgid "Add global shadow presets by using these controls."
 msgstr ""
 
-#: inc/elementor/class-typography.php:1946
+#: inc/elementor/class-typography.php:1943
 msgid "Shadow 1"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1950
+#: inc/elementor/class-typography.php:1947
 msgid "Shadow 2"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1962
+#: inc/elementor/class-typography.php:1959
 msgid "Shadow 3"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1974
+#: inc/elementor/class-typography.php:1971
 msgid "Shadow 4"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1986
+#: inc/elementor/class-typography.php:1983
 msgid "Shadow 5"
 msgstr ""
 
-#: inc/elementor/class-typography.php:1998
+#: inc/elementor/class-typography.php:1995
 msgid "Shadow 6"
 msgstr ""
 
-#: inc/elementor/class-typography.php:2002
+#: inc/elementor/class-typography.php:1999
 msgid "Shadow 7"
 msgstr ""
 
-#: inc/elementor/class-typography.php:2006
+#: inc/elementor/class-typography.php:2003
 msgid "Shadow 8"
 msgstr ""
 
-#: inc/elementor/class-typography.php:2065
+#: inc/elementor/class-typography.php:2062
 msgid "Reset to default"
 msgstr ""
 
-#: inc/elementor/class-typography.php:2152
-#: inc/elementor/class-typography.php:2193
-#: inc/elementor/class-typography.php:2243
-#: inc/elementor/class-typography.php:2279
-#: inc/elementor/class-typography.php:2320
-#: inc/elementor/class-typography.php:2368
-#: inc/elementor/class-typography.php:2409
+#: inc/elementor/class-typography.php:2149
+#: inc/elementor/class-typography.php:2190
+#: inc/elementor/class-typography.php:2240
+#: inc/elementor/class-typography.php:2276
+#: inc/elementor/class-typography.php:2317
+#: inc/elementor/class-typography.php:2365
+#: inc/elementor/class-typography.php:2406
 msgid "Box Shadow Preset"
 msgstr ""
 
@@ -1384,10 +1428,10 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: inc/elementor/kit/Kits_List_Table.php:367
-#: inc/register-settings.php:60
-#: inc/register-settings.php:61
-#: inc/settings/class-settings-general.php:87
-#: client/stylekits/stylekits.js:223
+#: inc/register-settings.php:57
+#: inc/register-settings.php:58
+#: inc/settings/class-settings-general.php:85
+#: client/stylekits/stylekits.js:222
 msgid "Local Style Kits"
 msgstr ""
 
@@ -1403,20 +1447,20 @@ msgstr ""
 msgid "A list of all the imported and custom Style Kits. A global Style Kit is the one that applies globally on your site. You can set a Global Style Kit below."
 msgstr ""
 
-#: inc/elementor/kit/Manager.php:711
-#: inc/elementor/kit/Manager.php:719
+#: inc/elementor/kit/Manager.php:707
+#: inc/elementor/kit/Manager.php:715
 msgid "Error occured while requesting Style Kit data."
 msgstr ""
 
-#: inc/elementor/kit/Manager.php:751
+#: inc/elementor/kit/Manager.php:747
 msgid "Style Kit imported"
 msgstr ""
 
-#: inc/elementor/kit/Manager.php:823
+#: inc/elementor/kit/Manager.php:819
 msgid "All good! The Style Kit has been set as Global."
 msgstr ""
 
-#: inc/elementor/kit/Manager.php:825
+#: inc/elementor/kit/Manager.php:821
 msgid "View site"
 msgstr ""
 
@@ -1432,104 +1476,13 @@ msgstr ""
 msgid "Delete Style Kit"
 msgstr ""
 
-#: inc/elementor/Promotions.php:64
-msgctxt "Section Title"
-msgid "Layout Tools"
-msgstr ""
-
-#: inc/elementor/Promotions.php:75
-msgid "Layout Tools"
-msgstr ""
-
-#: inc/elementor/Promotions.php:77
-msgid "Handy tools to clean inline styles from your existing layouts and make them global-design-ready. Highlight elements that have Classes or custom CSS."
-msgstr ""
-
-#: inc/elementor/Promotions.php:101
-msgctxt "Section Title"
-msgid "Elementor Forms"
-msgstr ""
-
-#: inc/elementor/Promotions.php:112
-msgid "Advanced Form Controls"
-msgstr ""
-
-#: inc/elementor/Promotions.php:114
-msgid "Offers controls to customize form column/rows gap, label spacing, and form messages colors."
-msgstr ""
-
-#. translators: %1$s: Link to Style Kits Pro. %2$s: Go Pro text.
-#: inc/elementor/Promotions.php:158
-#: inc/Plugin.php:230
-#: inc/register-settings.php:71
-#: client/blocks/BlockList.js:374
-#: client/stylekits/stylekits.js:272
-#: client/Template.js:31
-msgid "Go Pro"
-msgstr ""
-
-#: inc/elementor/Promotions.php:203
-msgid "Learn More"
-msgstr ""
-
-#: inc/elementor/Promotions.php:224
-msgid "Accent"
-msgstr ""
-
-#: inc/elementor/Promotions.php:233
-msgid "Accent Background Color"
-msgstr ""
-
-#: inc/elementor/Promotions.php:235
-msgid "Enjoy better background color control in your layouts by adding a third background color class. Available in Style Kits Pro."
-msgstr ""
-
-#: inc/elementor/Promotions.php:257
-#: inc/elementor/Promotions.php:421
-msgid "9-16"
-msgstr ""
-
-#: inc/elementor/Promotions.php:267
-#: inc/elementor/Promotions.php:289
-msgid "Extend your container spacing system with more variables, plus many more features with Style Kits Pro."
-msgstr ""
-
-#: inc/elementor/Promotions.php:279
-#: inc/elementor/Promotions.php:443
-msgid "17-24"
-msgstr ""
-
-#: inc/elementor/Promotions.php:311
-#: inc/elementor/Promotions.php:367
-msgid "17-32"
-msgstr ""
-
-#: inc/elementor/Promotions.php:321
-#: inc/elementor/Promotions.php:344
-msgid "Extend your color system with more variables, plus many more features with Style Kits Pro."
-msgstr ""
-
-#: inc/elementor/Promotions.php:334
-#: inc/elementor/Promotions.php:389
-msgid "33-48"
-msgstr ""
-
-#: inc/elementor/Promotions.php:377
-#: inc/elementor/Promotions.php:399
-msgid "Extend your typography system with more variables, plus many more features with Style Kits Pro."
-msgstr ""
-
-#: inc/elementor/Promotions.php:431
-#: inc/elementor/Promotions.php:453
-msgid "Extend your shadows system with more variables, plus many more features with Style Kits Pro."
-msgstr ""
-
 #: inc/elementor/sections/background-color-classes.php:52
 msgctxt "Section Title"
 msgid "Background Color Classes"
 msgstr ""
 
 #: inc/elementor/sections/background-color-classes.php:61
+#: inc/pro/elementor/tags/Kit_Colors_Tag.php:96
 msgid "Light"
 msgstr ""
 
@@ -1538,6 +1491,7 @@ msgid "Add the class <strong>sk-light-bg</strong> to a section or column to appl
 msgstr ""
 
 #: inc/elementor/sections/background-color-classes.php:152
+#: inc/pro/elementor/tags/Kit_Colors_Tag.php:97
 msgid "Dark"
 msgstr ""
 
@@ -1578,40 +1532,465 @@ msgstr ""
 msgid "Go to Plugins page"
 msgstr ""
 
-#: inc/register-settings.php:43
+#: inc/pro/class-legacy-pro.php:145
+msgid "Style Kits Pro has been deactivated."
+msgstr ""
+
+#: inc/pro/class-legacy-pro.php:146
+msgid "All of its features are now part of Style Kits, so you can safely delete the Pro plugin."
+msgstr ""
+
+#: inc/pro/elementor/Elementor.php:78
+msgid "This action will reset inline styles on all elements, including widgets, sections, and columns."
+msgstr ""
+
+#: inc/pro/elementor/Elementor.php:79
+msgid "This action will reset colors and typography customizations on all elements."
+msgstr ""
+
+#: inc/pro/elementor/Elementor.php:80
+msgid "Reset Colors and Typography"
+msgstr ""
+
+#: inc/pro/elementor/sections/background-color-classes.php:41
+#: inc/pro/elementor/tags/Kit_Colors_Tag.php:98
+msgid "Accent"
+msgstr ""
+
+#: inc/pro/elementor/sections/background-color-classes.php:48
+msgid "Add the class <strong>sk-accent-bg</strong> to a section or column to apply these colors."
+msgstr ""
+
+#: inc/pro/elementor/sections/custom-container-spacing.php:93
+msgid "Custom Presets (Deprecated)"
+msgstr ""
+
+#: inc/pro/elementor/sections/custom-container-spacing.php:125
+#: inc/pro/elementor/sections/global-shadows.php:63
+msgid "9-16"
+msgstr ""
+
+#. translators: %d: style key.
+#: inc/pro/elementor/sections/custom-container-spacing.php:134
+#: inc/pro/elementor/sections/custom-container-spacing.php:169
+msgid "Padding %d"
+msgstr ""
+
+#: inc/pro/elementor/sections/custom-container-spacing.php:160
+#: inc/pro/elementor/sections/global-shadows.php:101
+msgid "17-24"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-colors.php:45
+#: inc/pro/elementor/sections/global-fonts.php:45
+msgid "17-32"
+msgstr ""
+
+#. translators: %d: style key.
+#: inc/pro/elementor/sections/global-colors.php:55
+#: inc/pro/elementor/sections/global-colors.php:85
+#: inc/pro/elementor/sections/global-colors.php:122
+#: inc/pro/elementor/sections/global-colors.php:152
+msgid "Color Style %d"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-colors.php:112
+#: inc/pro/elementor/sections/global-fonts.php:109
+msgid "33-48"
+msgstr ""
+
+#. translators: %d: style key.
+#: inc/pro/elementor/sections/global-fonts.php:55
+#: inc/pro/elementor/sections/global-fonts.php:83
+#: inc/pro/elementor/sections/global-fonts.php:119
+#: inc/pro/elementor/sections/global-fonts.php:147
+msgid "Font Style %d"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:54
+#: inc/pro/settings/manage-sk-panels.php:78
+msgid "Elementor Forms"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:64
+msgid "Gaps"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:74
+#: inc/pro/elementor/sections/global-form.php:139
+#: inc/pro/elementor/sections/global-form.php:198
+msgid "These controls apply globally, and are not specific to input sizes."
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:84
+msgid "Columns Gap"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:105
+msgid "Rows Gap"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:129
+msgid "Labels"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:149
+msgid "Spacing"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:174
+msgid "Mark Color"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:188
+msgid "Messages"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:219
+msgid "Success Message Color"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:230
+msgid "Error Message Color"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:241
+msgid "Inline Message Color"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:271
+msgid "Field Sizes"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:282
+msgid "Customize the styling of each of the five form field size presets."
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:338
+msgid "Fields"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:366
+msgid "Focus"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:376
+msgid "Transition Duration"
+msgstr ""
+
+#. translators: %d: style key.
+#: inc/pro/elementor/sections/global-shadows.php:74
+#: inc/pro/elementor/sections/global-shadows.php:112
+msgid "Shadow %d"
+msgstr ""
+
+#: inc/pro/elementor/sections/page-tools.php:23
+msgid "Layout Tools"
+msgstr ""
+
+#: inc/pro/elementor/sections/page-tools.php:31
+msgid "Reset All Styles"
+msgstr ""
+
+#: inc/pro/elementor/sections/page-tools.php:34
+msgid "This will reset customs styles from each element on the page."
+msgstr ""
+
+#: inc/pro/elementor/sections/page-tools.php:42
+msgid "Reset Color And Typography"
+msgstr ""
+
+#: inc/pro/elementor/sections/page-tools.php:46
+msgid "All elements styles with Color and Typography will be removed."
+msgstr ""
+
+#: inc/pro/elementor/sections/page-tools.php:54
+msgid "Highlight Elements with Classes"
+msgstr ""
+
+#: inc/pro/elementor/sections/page-tools.php:62
+msgid "Highlight Elements with Custom CSS"
+msgstr ""
+
+#: inc/pro/elementor/sections/shortcuts.php:51
+msgctxt "Section Title"
+msgid "Shortcuts"
+msgstr ""
+
+#: inc/pro/elementor/sections/shortcuts.php:59
+msgid "Keyboard shortcuts for helper functions."
+msgstr ""
+
+#: inc/pro/elementor/sections/shortcuts.php:68
+msgid "Custom Classes"
+msgstr ""
+
+#: inc/pro/elementor/sections/shortcuts.php:76
+msgid "CMD/CTRL + SHIFT + 2"
+msgstr ""
+
+#: inc/pro/elementor/sections/shortcuts.php:85
+#: inc/pro/elementor/sections/shortcuts.php:126
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:511
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:559
+msgid "Border Color"
+msgstr ""
+
+#: inc/pro/elementor/sections/shortcuts.php:97
+msgid "Class Labels Color"
+msgstr ""
+
+#: inc/pro/elementor/sections/shortcuts.php:109
+msgid "Custom CSS"
+msgstr ""
+
+#: inc/pro/elementor/sections/shortcuts.php:117
+msgid "CMD/CTRL + SHIFT + 1"
+msgstr ""
+
+#: inc/pro/elementor/tags/Kit_Colors_Tag.php:87
+msgid "Accent Colors"
+msgstr ""
+
+#: inc/pro/elementor/tags/Kit_Colors_Tag.php:89
+msgid "Primary"
+msgstr ""
+
+#: inc/pro/elementor/tags/Kit_Colors_Tag.php:90
+msgid "Secondary"
+msgstr ""
+
+#: inc/pro/elementor/tags/Kit_Colors_Tag.php:94
+msgid "Background Colors"
+msgstr ""
+
+#: inc/pro/elementor/tags/Kit_Colors_Tag.php:106
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:750
+msgid "Color"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:181
+msgid "SK - Style Switcher"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:219
+msgid "Switcher"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:226
+msgid "Switcher Style"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:228
+msgid "The Toggle switcher would allow you to switch between two Style Kits. Useful for Dark / Night mode."
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:232
+msgid "Dropdown"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:240
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:267
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:301
+msgid "Icon"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:257
+msgid "Toggle A - Default"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:280
+msgid "Please note!"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:280
+msgid "Toggle A uses active Style Kit by default. You may choose a different Kit in Toggle B."
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:291
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:524
+msgid "Toggle B"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:326
+msgid "Style Kits Dropdown"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:336
+msgid "Select Style Kits to display in dropdown"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:352
+msgid "Toggle Container"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:382
+msgid "Icon Size"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:420
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:783
+msgid "Alignment"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:424
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:896
+msgid "Left"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:428
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:900
+msgid "Center"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:432
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:904
+msgid "Right"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:476
+msgid "Toggle A"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:499
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:547
+msgid "Icon Color"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:572
+msgid "Dropdown Style"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:592
+msgid "Width"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:596
+msgid "Full Width"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:597
+msgid "Inline"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:598
+msgid "Custom"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:612
+msgid "Custom Width"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:739
+msgid "Dropdown Icon"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:766
+msgid "Size"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:787
+msgid "Top"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:791
+msgid "Middle"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:795
+msgid "Bottom"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:814
+msgid "Rotate"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:838
+msgid "Dropdown List"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:892
+msgid "Position"
+msgstr ""
+
+#: inc/pro/settings/manage-sk-panels.php:37
+msgid "Deactivate SK Panels"
+msgstr ""
+
+#: inc/pro/settings/manage-sk-panels.php:53
+msgid "Deactivate Style Kits panels"
+msgstr ""
+
+#: inc/pro/settings/manage-sk-panels.php:56
+msgid "Below you can manage the visibility of each Style Kits panel individually. Any existing values in a disabled Style Kit panel will lose its values."
+msgstr ""
+
+#: inc/pro/settings/manage-sk-panels.php:75
+msgid "Background Color Classes"
+msgstr ""
+
+#: inc/pro/settings/manage-sk-panels.php:83
+msgid "Column Gaps (Legacy)"
+msgstr ""
+
+#: inc/pro/settings/manage-sk-panels.php:84
+msgid "Outer Section Padding (Legacy)"
+msgstr ""
+
+#: inc/pro/settings/manage-sk-panels.php:85
+msgid "Accent Colors (Legacy)"
+msgstr ""
+
+#. translators: 1: opening link tag to the User Roles tab, 2: closing link tag.
+#: inc/pro/settings/manage-sk-panels.php:95
+msgid "If you are looking to hide Style Kits for your clients, you can also make use of the %1$sUser Roles Management%2$s."
+msgstr ""
+
+#: inc/pro/settings/role-manager.php:29
+#: inc/pro/settings/role-manager.php:72
+#: inc/pro/settings/role-manager.php:100
+msgid "User Roles"
+msgstr ""
+
+#: inc/pro/settings/role-manager.php:48
+msgid "User Roles Management"
+msgstr ""
+
+#: inc/pro/settings/role-manager.php:51
+msgid "Disable Style Kits  functionality for specific user roles."
+msgstr ""
+
+#: inc/pro/settings/role-manager.php:59
+msgid "WordPress Admin Dashboard"
+msgstr ""
+
+#: inc/pro/settings/role-manager.php:66
+msgid "Selected user roles will not be able to import templates from the wp-admin Dashboard, or find any reference to Style Kits."
+msgstr ""
+
+#: inc/pro/settings/role-manager.php:87
+msgid "Elementor Editor"
+msgstr ""
+
+#: inc/pro/settings/role-manager.php:94
+msgid "Selected user roles will not be able to import templates from Elementor editor or have access to Style Kits settings and controls."
+msgstr ""
+
+#: inc/pro/settings/role-rest-access.php:77
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: inc/register-settings.php:40
 msgid "Style Kits Library"
 msgstr ""
 
-#: inc/register-settings.php:44
+#: inc/register-settings.php:41
 msgid "Library"
 msgstr ""
 
-#: inc/register-settings.php:51
+#: inc/register-settings.php:48
 #: inc/settings/views/html-admin-settings.php:21
 msgid "Style Kits Settings"
-msgstr ""
-
-#: inc/register-settings.php:223
-#: inc/register-settings.php:250
-msgid "Style Kits is switching to a new experience for our Pro plugin,"
-msgstr ""
-
-#: inc/register-settings.php:224
-#: inc/register-settings.php:251
-msgid "that in turn requires us to move away from our old licensing system. If you are an existing Style Kits Pro user please email us at"
-msgstr ""
-
-#: inc/register-settings.php:226
-#: inc/register-settings.php:253
-msgid "and include your license key so we can help with a smooth transition."
-msgstr ""
-
-#: inc/register-settings.php:247
-msgid "Experience the all new Style Kits Pro"
-msgstr ""
-
-#: inc/register-settings.php:254
-msgid "Please also know that coming future updates are now moved to this new licensing system and once you migrate to it everything else will work as is and better while with this switch we are working hard to bring you a more fine-tuned experience and all the more support for latest of Elementor."
 msgstr ""
 
 #: inc/settings/class-settings-experiments.php:23
@@ -1647,87 +2026,62 @@ msgstr ""
 msgid "Extensions"
 msgstr ""
 
-#: inc/settings/class-settings-general.php:26
-#: inc/settings/class-settings-general.php:38
+#: inc/settings/class-settings-general.php:25
+#: inc/settings/class-settings-general.php:37
 msgid "General"
 msgstr ""
 
-#: inc/settings/class-settings-general.php:39
-msgid "Starter Kit"
-msgstr ""
-
-#: inc/settings/class-settings-general.php:66
+#: inc/settings/class-settings-general.php:64
 msgctxt "settings title"
 msgid "Template import method"
 msgstr ""
 
 #. translators: %s: Global Style Kit Documentation link
-#: inc/settings/class-settings-general.php:69
+#: inc/settings/class-settings-general.php:67
 msgid "Always import templates using the Global Style Kit. %s"
 msgstr ""
 
-#: inc/settings/class-settings-general.php:83
+#: inc/settings/class-settings-general.php:81
 msgctxt "settings title"
 msgid "Global Style Kit"
 msgstr ""
 
 #. translators: %s: Local Style Kits page link
-#: inc/settings/class-settings-general.php:86
+#: inc/settings/class-settings-general.php:84
 msgid "This option is now in %s page."
 msgstr ""
 
-#: inc/settings/class-settings-general.php:95
+#: inc/settings/class-settings-general.php:93
 msgctxt "settings title"
 msgid "Enable SVG Uploads"
 msgstr ""
 
 #. translators: %s: Global Style Kit Documentation link
-#: inc/settings/class-settings-general.php:98
+#: inc/settings/class-settings-general.php:96
 msgid "Helps importing SVGs in templates. %s"
 msgstr ""
 
-#: inc/settings/class-settings-general.php:106
+#: inc/settings/class-settings-general.php:104
 msgctxt "settings title"
 msgid "Hide legacy features"
 msgstr ""
 
 #. translators: %s: Legacy features Documentation link
-#: inc/settings/class-settings-general.php:109
+#: inc/settings/class-settings-general.php:107
 msgid "Hide legacy features from the Style Kit panel. %s"
 msgstr ""
 
-#: inc/settings/class-settings-general.php:117
+#: inc/settings/class-settings-general.php:115
 msgctxt "settings title"
 msgid "Setup"
 msgstr ""
 
-#: inc/settings/class-settings-general.php:118
+#: inc/settings/class-settings-general.php:116
 msgid "Trigger the setup wizard manually"
 msgstr ""
 
-#: inc/settings/class-settings-general.php:122
+#: inc/settings/class-settings-general.php:120
 msgid "Restart wizard"
-msgstr ""
-
-#: inc/settings/class-settings-general.php:140
-msgid "Download Starter Kit"
-msgstr ""
-
-#: inc/settings/class-settings-general.php:143
-msgid "Download a site kit zip that you can import into your website."
-msgstr ""
-
-#: inc/settings/class-settings-general.php:147
-msgid "Download ZIP"
-msgstr ""
-
-#: inc/settings/class-settings-general.php:148
-msgid "View Demo"
-msgstr ""
-
-#: inc/settings/class-settings-gopro.php:27
-#: inc/settings/views/html-admin-settings-gopro.php:53
-msgid "Style Kits Pro"
 msgstr ""
 
 #: inc/settings/class-settings-misc.php:23
@@ -1743,23 +2097,14 @@ msgid "Global Colors and Fonts that belong to the Global Style Kit will still be
 msgstr ""
 
 #: inc/settings/class-settings-misc.php:46
-#: inc/settings/class-settings-misc.php:60
 msgid "More Info"
 msgstr ""
 
 #: inc/settings/class-settings-misc.php:54
-msgid "Usage Data Tracking"
-msgstr ""
-
-#: inc/settings/class-settings-misc.php:55
-msgid "Opt-in to share plugin usage data with us, including your site URL and admin email, and to receive updates"
-msgstr ""
-
-#: inc/settings/class-settings-misc.php:63
 msgid "Remove Data on Uninstall"
 msgstr ""
 
-#: inc/settings/class-settings-misc.php:64
+#: inc/settings/class-settings-misc.php:55
 msgid "Check this box to remove all data stored by Style Kit for Elementor plugin, including license info, user settings, import history etc. Any imported or manually saved Style Kits are not removed."
 msgstr ""
 
@@ -1783,111 +2128,19 @@ msgstr ""
 msgid "Reinstall this version"
 msgstr ""
 
-#: inc/settings/views/html-admin-settings-gopro.php:20
-msgid "Pattern and Style Preset Libraries"
-msgstr ""
-
-#: inc/settings/views/html-admin-settings-gopro.php:21
-msgid "Unlimited access to the container-based pattern library and the full collection of theme style presets."
-msgstr ""
-
-#: inc/settings/views/html-admin-settings-gopro.php:25
-msgid "More Fonts, Colors and Spacing"
-msgstr ""
-
-#: inc/settings/views/html-admin-settings-gopro.php:26
-msgid "Up to 48 Global Style Kit Fonts and Colors, and up to 24 container spacing presets."
-msgstr ""
-
-#: inc/settings/views/html-admin-settings-gopro.php:30
-msgid "Role-Based Access Controls"
-msgstr ""
-
-#: inc/settings/views/html-admin-settings-gopro.php:31
-msgid "Hide Style Kits references from your clients based on their user role."
-msgstr ""
-
-#: inc/settings/views/html-admin-settings-gopro.php:35
-msgid "Manage Style Kit Panels"
-msgstr ""
-
-#: inc/settings/views/html-admin-settings-gopro.php:36
-msgid "Turn off the Style Kits panels you don’t need in the site settings sidebar."
-msgstr ""
-
-#: inc/settings/views/html-admin-settings-gopro.php:40
-msgid "Front-End Style Switcher"
-msgstr ""
-
-#: inc/settings/views/html-admin-settings-gopro.php:41
-msgid "Let visitors or clients switch between Style Kits on the front end to preview design variations."
-msgstr ""
-
-#: inc/settings/views/html-admin-settings-gopro.php:45
-msgid "Cleanup Tools"
-msgstr ""
-
-#: inc/settings/views/html-admin-settings-gopro.php:46
-msgid "Remove inline styles from your layouts to keep them clean and easy to maintain."
-msgstr ""
-
-#: inc/settings/views/html-admin-settings-gopro.php:54
-msgid "Build every Elementor site on a design system you control"
-msgstr ""
-
-#: inc/settings/views/html-admin-settings-gopro.php:55
-msgid "Everything in the free plugin, plus the full pattern and preset libraries, more global design controls, and tools for handing sites over to clients."
-msgstr ""
-
-#: inc/settings/views/html-admin-settings-gopro.php:57
-msgid "View plans and pricing"
-msgstr ""
-
-#: inc/settings/views/html-admin-settings-gopro.php:58
-msgid "See all features"
-msgstr ""
-
-#: inc/settings/views/html-admin-settings-gopro.php:60
-msgid "Annual and lifetime plans available. 14-day money-back guarantee."
-msgstr ""
-
-#: inc/settings/views/html-admin-settings-gopro.php:63
-msgid "What you get with Pro"
-msgstr ""
-
-#: inc/settings/views/html-admin-settings-gopro.php:78
-msgid "Every plan includes all Pro features"
-msgstr ""
-
-#: inc/settings/views/html-admin-settings-gopro.php:79
-msgid "Unlimited library access, plugin updates and support."
-msgstr ""
-
-#: inc/settings/views/html-admin-settings-gopro.php:81
-msgid "Get Style Kits Pro"
-msgstr ""
-
 #: inc/settings/views/html-admin-settings.php:50
 msgid "Save changes"
 msgstr ""
 
-#: inc/settings/views/html-admin-sidebar.php:32
-msgid "Explore Style Kits PRO Features"
-msgstr ""
-
-#: inc/settings/views/html-admin-sidebar.php:39
+#: inc/settings/views/html-admin-sidebar.php:36
 msgid "Looking for help or have a feature request?"
 msgstr ""
 
-#: inc/settings/views/html-admin-sidebar.php:43
-msgid "Account"
-msgstr ""
-
-#: inc/settings/views/html-admin-sidebar.php:45
+#: inc/settings/views/html-admin-sidebar.php:39
 msgid "Create a Support Request"
 msgstr ""
 
-#: inc/settings/views/html-admin-sidebar.php:46
+#: inc/settings/views/html-admin-sidebar.php:40
 msgid "Visit Documentation"
 msgstr ""
 
@@ -1909,77 +2162,61 @@ msgid "Global: %s"
 msgstr ""
 
 #: assets/js/app/index.js:1
-#: client/api.js:215
+#: client/api.js:196
 msgid "Template"
 msgstr ""
 
 #: assets/js/app/index.js:1
-#: client/api.js:218
+#: client/api.js:199
 msgid "Block"
 msgstr ""
 
 #: assets/js/app/index.js:1
-#: client/api.js:226
+#: client/api.js:207
 msgid "Add Style Kits"
 msgstr ""
 
-#: client/blocks/BlockList.js:289
+#: client/blocks/BlockList.js:283
 msgid "The %s has been imported and is now available in the"
 msgstr ""
 
-#: client/blocks/BlockList.js:300
+#: client/blocks/BlockList.js:294
 msgid "Elementor %s library"
 msgstr ""
 
-#: client/blocks/BlockList.js:314
+#: client/blocks/BlockList.js:308
 msgid "Ok, thanks"
 msgstr ""
 
-#: client/blocks/BlockList.js:330
+#: client/blocks/BlockList.js:320
 msgid "No patterns found"
 msgstr ""
 
-#: client/blocks/BlockList.js:330
+#: client/blocks/BlockList.js:320
 msgid "No blocks found"
 msgstr ""
 
-#: client/blocks/BlockList.js:334
+#: client/blocks/BlockList.js:324
 msgid "Loading Patterns..."
 msgstr ""
 
-#: client/blocks/BlockList.js:334
+#: client/blocks/BlockList.js:324
 msgid "Loading Blocks..."
 msgstr ""
 
-#: client/blocks/BlockList.js:359
-#: client/blocks/BlockList.js:412
-#: client/filters.js:38
-#: client/stylekits/stylekits.js:252
-#: client/Template.js:64
-msgid "Pro"
-msgstr ""
-
-#: client/blocks/BlockList.js:388
-#: client/stylekits/stylekits.js:281
-#: client/stylekits/stylekits.js:337
-#: client/Template.js:36
+#: client/blocks/BlockList.js:369
+#: client/stylekits/stylekits.js:270
+#: client/stylekits/stylekits.js:325
+#: client/Template.js:28
 msgid "Import"
 msgstr ""
 
-#: client/blocks/Sidebar.js:224
+#: client/blocks/Sidebar.js:208
 msgid "Search Patterns"
 msgstr ""
 
-#: client/blocks/Sidebar.js:224
+#: client/blocks/Sidebar.js:208
 msgid "Search Blocks"
-msgstr ""
-
-#: client/blocks/Sidebar.js:234
-msgid "Show Pro Patterns"
-msgstr ""
-
-#: client/blocks/Sidebar.js:234
-msgid "Show Pro Blocks"
 msgstr ""
 
 #: client/collection/Collection.js:112
@@ -1998,31 +2235,23 @@ msgstr ""
 msgid "Popular"
 msgstr ""
 
-#: client/filters.js:37
-msgid "Both Free and Pro"
-msgstr ""
-
-#: client/filters.js:39
-msgid "Free"
-msgstr ""
-
-#: client/filters.js:50
+#: client/filters.js:44
 msgid "Template Kit"
 msgstr ""
 
-#: client/filters.js:60
+#: client/filters.js:54
 msgid "Back to all Kits"
 msgstr ""
 
-#: client/filters.js:74
+#: client/filters.js:68
 msgid "Back to all"
 msgstr ""
 
-#: client/filters.js:75
+#: client/filters.js:69
 msgid "Favorites"
 msgstr ""
 
-#: client/filters.js:146
+#: client/filters.js:111
 msgid "Search templates..."
 msgstr ""
 
@@ -2035,8 +2264,8 @@ msgstr ""
 msgid "Open in new tab"
 msgstr ""
 
-#: client/Modal.js:94
-#: client/modal/Preview.js:98
+#: client/Modal.js:93
+#: client/modal/Preview.js:97
 msgid "Import Template"
 msgstr ""
 
@@ -2044,7 +2273,7 @@ msgstr ""
 msgid "Back to Library"
 msgstr ""
 
-#: client/modal/Preview.js:105
+#: client/modal/Preview.js:103
 msgid "Loading icon"
 msgstr ""
 
@@ -2162,14 +2391,6 @@ msgstr ""
 msgid "All done! The template has been imported."
 msgstr ""
 
-#: client/ProModal.js:6
-msgid "Get unlimited access to the Style Kits library and features with the PRO version."
-msgstr ""
-
-#: client/ProModal.js:7
-msgid "View Plans"
-msgstr ""
-
 #: client/stylekits/stylekits.js:126
 msgid "%s <span class=\"footer-text\">in WordPress dashboard.</span>"
 msgstr ""
@@ -2182,56 +2403,56 @@ msgstr ""
 msgid " Imported!"
 msgstr ""
 
-#: client/stylekits/stylekits.js:223
+#: client/stylekits/stylekits.js:222
 msgid "Style Kits are ready-made configurations of theme styles. When you import a Style Kit, it will be available in the"
 msgstr ""
 
-#: client/stylekits/stylekits.js:223
+#: client/stylekits/stylekits.js:222
 msgid "page"
 msgstr ""
 
-#: client/stylekits/stylekits.js:224
+#: client/stylekits/stylekits.js:223
 msgid "You will then be able apply it globally, or on any page."
 msgstr ""
 
-#: client/stylekits/stylekits.js:235
+#: client/stylekits/stylekits.js:234
 msgid "Import Style Kit"
 msgstr ""
 
-#: client/stylekits/stylekits.js:266
-#: client/Template.js:27
+#: client/stylekits/stylekits.js:262
+#: client/Template.js:25
 msgid "Preview"
 msgstr ""
 
-#: client/stylekits/stylekits.js:307
+#: client/stylekits/stylekits.js:295
 msgid "A Style Kit named "
 msgstr ""
 
-#: client/stylekits/stylekits.js:307
+#: client/stylekits/stylekits.js:295
 msgid " already exists in your website. To import it again please use a different name."
 msgstr ""
 
-#: client/stylekits/stylekits.js:311
+#: client/stylekits/stylekits.js:299
 msgid "Please try a different as a Style Kit with same name already exists."
 msgstr ""
 
-#: client/stylekits/stylekits.js:315
+#: client/stylekits/stylekits.js:303
 msgid "Enter a Style Kit Name"
 msgstr ""
 
-#: client/stylekits/stylekits.js:349
+#: client/stylekits/stylekits.js:337
 msgid " has been successfully imported. You can now find it in the "
 msgstr ""
 
-#: client/stylekits/stylekits.js:363
+#: client/stylekits/stylekits.js:351
 msgid "Stay on this page"
 msgstr ""
 
-#: client/stylekits/stylekits.js:379
+#: client/stylekits/stylekits.js:367
 msgid "View local Style Kits"
 msgstr ""
 
-#: client/stylekits/stylekits.js:389
+#: client/stylekits/stylekits.js:377
 msgid "Importing "
 msgstr ""
 
@@ -2255,6 +2476,6 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: client/Templates.js:269
+#: client/Templates.js:268
 msgid "This template requires an updated version, please update your plugin to latest version."
 msgstr ""

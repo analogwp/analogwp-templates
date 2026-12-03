@@ -9,7 +9,6 @@
 namespace Analog\Settings;
 
 use Analog\Utils;
-use Analog\API\Remote;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -36,7 +35,6 @@ class General extends Settings_Page {
 	public function get_sections() {
 		$sections = array(
 			''            => __( 'General', 'analogwp-templates' ),
-			'starter-kit' => __( 'Starter Kit', 'analogwp-templates' ),
 		);
 		return apply_filters( 'ang_get_sections_' . $this->id, $sections ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 	}
@@ -126,30 +124,6 @@ class General extends Settings_Page {
 					'id'   => 'ang_color_palette',
 				),
 			);
-			$settings = apply_filters( 'ang_' . $this->id . '_settings', $settings ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
-		} elseif ( 'starter-kit' === $current_section ) {
-			$response = Remote::get_instance()->get_starterkits_info();
-
-			if ( $_GET && isset( $_GET['refresh'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-				$response = Remote::get_instance()->get_starterkits_info( true );
-			}
-
-			$settings = array(
-				array(
-					'id'                => 'ang-starter-kits',
-					'title'             => __( 'Download Starter Kit', 'analogwp-templates' ),
-					'desc'              => sprintf(
-						'%1$s <a href="https://analogwp.com/docs/pulse-starter-kit/" target="_blank">%2$s</a>',
-						__( 'Download a site kit zip that you can import into your website.', 'analogwp-templates' ),
-						__( 'Learn more', 'analogwp-templates' ),
-					),
-					'type'              => 'starter-kits',
-					'download_btn_text' => __( 'Download ZIP', 'analogwp-templates' ),
-					'demo_btn_text'     => __( 'View Demo', 'analogwp-templates' ),
-					'kits'              => $response['starterkits'] ?? array(),
-				),
-			);
-
 			$settings = apply_filters( 'ang_' . $this->id . '_settings', $settings ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 		}
 

@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 import AnalogContext from '../AnalogContext';
 const { __ } = wp.i18n;
-const { TextControl, TabPanel, ToggleControl, Button } = wp.components;
+const { TextControl, TabPanel, Button } = wp.components;
 
 const blockIdentifier = AGWP.isContainer ? 'all-patterns' : 'all-blocks';
 
@@ -137,10 +137,6 @@ const Sidebar = ( { state } ) => {
 			foundItems = blocks.filter( block => block.tags.indexOf( tab ) > -1 );
 		}
 
-		if ( AGWP.license.status !== 'valid' && context.state.showFree ) {
-			foundItems = foundItems.filter( block => !block.is_pro );
-		}
-
 		if ( blocksSearchInput ) {
 			foundItems = context.state.itemFilteredWithSearchTerm( foundItems, blocksSearchInput );
 		}
@@ -179,23 +175,11 @@ const Sidebar = ( { state } ) => {
 		return null;
 	}
 
-	const toggleProBlocks = () => {
-		context.dispatch( {
-			showFree: ! context.state.showFree,
-		} );
-
-		window.localStorage.setItem( 'analog::show-free', ! context.state.showFree );
-	}
-
 	const getInitialTab = (defaultTab) => {
 		let initialTab = defaultTab ? defaultTab : context.state.blocksTab;
 		if ( typeof elementor !== 'undefined' && elementor && elementor.config ) {
 			const type = elementor.config.document.type;
             const categories = categoriesData();
-
-			if ( context.state.showFree && AGWP.license.status !== 'valid' ) {
-				return initialTab;
-			}
 
 			switch ( type ) {
 				case 'header':
@@ -229,13 +213,6 @@ const Sidebar = ( { state } ) => {
 				} }
 			/>
 
-			{ AGWP.license.status !== 'valid' && (
-				<ToggleControl
-					label={ AGWP.isContainer ? __( 'Show Pro Patterns', 'analogwp-templates' ) : __( 'Show Pro Blocks', 'analogwp-templates' ) }
-					checked={ ! context.state.showFree }
-					onChange={ toggleProBlocks }
-				/>
-			) }
 			{ tabGenerator( categoriesData() ).length >= 1 &&
 			<TabPanel
 				className="block-categories-tabs"

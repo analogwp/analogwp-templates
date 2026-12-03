@@ -130,22 +130,6 @@ export default class Collection extends React.Component {
 				{ this.getActiveKit() && (
 					<ul className="templates-list">
 						{ this.getActiveKit().map( ( template ) => {
-							if ( AGWP.license.status !== 'valid' ) {
-								const isPro = this.context.state.showFree === false && this.context.state.showPro === true &&
-									Boolean( template.is_pro ) === true;
-
-								const isFree = this.context.state.showFree === true && this.context.state.showPro === false &&
-									Boolean( template.is_pro ) === false;
-
-								const isAll = this.context.state.showFree === true && this.context.state.showPro === true;
-
-								if ( ! ( isPro ||
-										isFree ||
-										isAll ) ) {
-									return;
-								}
-							}
-
 							return (
 								<Template
 									key={ template.id }

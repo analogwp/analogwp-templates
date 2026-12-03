@@ -490,20 +490,6 @@ class Utils extends Base {
 	}
 
 	/**
-	 * Check if current user has a valid license.
-	 *
-	 * @access public
-	 * @since 1.4.0
-	 * @return bool Whether license is valid or not.
-	 */
-	public static function has_valid_license() {
-		$license = self::get_license_key();
-		$message = self::get_license_status();
-
-		return ! empty( $license ) && 'valid' === $message;
-	}
-
-	/**
 	 * Returns a list of all keys for color controls defined by Style Kits.
 	 *
 	 * @since 1.5.0
@@ -602,41 +588,6 @@ class Utils extends Base {
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			\WP_CLI::line( $message );
 		}
-	}
-
-	/**
-	 * Get Style Kit Pro link.
-	 *
-	 * @since 1.6.0
-	 * @access public
-	 * @static
-	 *
-	 * @param array $args UTM arguments.
-	 *
-	 * @return string
-	 */
-	public static function get_pro_link( $args = array() ) {
-		static $theme_name = false;
-
-		if ( ! $theme_name ) {
-			$theme_obj = wp_get_theme();
-			if ( $theme_obj->parent() ) {
-				$theme_name = $theme_obj->parent()->get( 'Name' );
-			} else {
-				$theme_name = $theme_obj->get( 'Name' );
-			}
-
-			$theme_name = sanitize_key( $theme_name );
-		}
-
-		$default_args = array(
-			'utm_source'   => 'wp-plugin',
-			'utm_campaign' => 'gopro',
-			'utm_medium'   => 'wp-dash',
-			'utm_term'     => $theme_name,
-		);
-
-		return add_query_arg( wp_parse_args( $args, $default_args ), 'https://analogwp.com/style-kits-pro/' );
 	}
 
 	/**
@@ -830,25 +781,6 @@ class Utils extends Base {
 	}
 
 	/**
-	 * Returns true if the Pro plugin is active.
-	 *
-	 * @return bool
-	 */
-	public static function has_pro() {
-		return defined( 'ANG_PRO_PLUGIN_BASE' );
-	}
-
-	/**
-	 * Returns true if Pro license is active.
-	 *
-	 * @return bool
-	 */
-	public static function is_pro() {
-		$status = Options::get_instance()->get( 'ang_license_key_status' );
-		return self::has_pro() && 'valid' === $status;
-	}
-
-	/**
 	 * Returns sanitized super global value from super globals if exists.
 	 *
 	 * @since 2.0.5
@@ -907,33 +839,6 @@ class Utils extends Base {
 		return file_get_contents( $file, ...$args );
 	}
 
-	/**
-	 * Returns license key for the product.
-	 *
-	 * @return string
-	 */
-	public static function get_license_key() {
-		return apply_filters( 'sk_pro_license_key', Options::get_instance()->get( 'ang_license_key' ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
-	}
-
-	/**
-	 * Returns status string for license.
-	 *
-	 * @return string
-	 */
-	public static function get_license_status() {
-		return apply_filters( 'sk_pro_license_status', Options::get_instance()->get( 'ang_license_key_status' ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
-	}
-
-	/**
-	 * Adds Freemius related product data.
-	 *
-	 * @return array
-	 */
-	public static function get_freemius_product_query_data() {
-		// Needs via_freemius and product_id.
-		return apply_filters( 'sk_pro_freemius_product_query_data', array() ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
-	}
 }
 
 new Utils();

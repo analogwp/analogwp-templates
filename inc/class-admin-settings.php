@@ -52,7 +52,6 @@ class Admin_Settings {
 			$settings[] = include 'settings/class-settings-misc.php';
 			$settings[] = include 'settings/class-settings-extensions.php';
 			$settings[] = include 'settings/class-settings-version-control.php';
-			$settings[] = include 'settings/class-settings-gopro.php';
 
 			self::$settings = apply_filters( 'ang_get_settings_pages', $settings ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 		}
@@ -161,9 +160,6 @@ class Admin_Settings {
 				'ang_settings_data', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 				array(
 					'i18n_nav_warning'          => __( 'The changes you made will be lost if you navigate away from this page.', 'analogwp-templates' ),
-					'sitekit_importer_notice'   => __( 'Template Kit file downloaded.', 'analogwp-templates' ),
-					'sitekit_importer_url_text' => __( 'Import it into Elementor', 'analogwp-templates' ),
-					'sitekit_importer_url'      => esc_url( admin_url( 'admin.php?page=elementor-tools#tab-import-export-kit' ) ),
 				)
 			)
 		);
@@ -435,41 +431,6 @@ class Admin_Settings {
 					</tr>
 					<?php
 					break;
-				case 'license_text':
-					$option_value = $value['value'];
-
-					?>
-					<tr valign="top">
-						<th scope="row" class="titledesc">
-							<label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo wp_kses_post( $tooltip_html ); ?></label>
-						</th>
-						<td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
-							<?php if ( ! empty( $option_value ) ) : ?>
-								<input
-								name="<?php echo esc_attr( $value['id'] ); ?>"
-								id="<?php echo esc_attr( $value['id'] ); ?>"
-								type="password"
-								value="<?php echo esc_attr( str_repeat( '*', strlen( $option_value ) ) ); ?>"
-								readonly="readonly"
-								disabled
-								<?php echo wp_kses_post( $custom_attributes_html ); ?>
-								/><?php echo esc_html( $value['suffix'] ); ?>
-							<?php else : ?>
-							<input
-								name="<?php echo esc_attr( $value['id'] ); ?>"
-								id="<?php echo esc_attr( $value['id'] ); ?>"
-								type="text"
-								style="<?php echo esc_attr( $value['css'] ); ?>"
-								value="<?php echo esc_attr( $option_value ); ?>"
-								class="<?php echo esc_attr( $value['class'] ); ?>"
-								placeholder="<?php echo esc_attr( $value['placeholder'] ); ?>"
-								<?php echo wp_kses_post( $custom_attributes_html ); ?>
-								/><?php echo esc_html( $value['suffix'] ); ?> <?php echo wp_kses_post( $description ); ?>
-							<?php endif; ?>
-						</td>
-					</tr>
-					<?php
-					break;
 
 				// Textarea.
 				case 'textarea':
@@ -699,49 +660,6 @@ class Admin_Settings {
 							<?php echo wp_kses_post( $description ); ?>
 						</td>
 					</tr>
-					<?php
-					break;
-
-				case 'starter-kits':
-					$kits = $value['kits'] ?? array();
-					$id   = $value['id'] ?? '';
-					?>
-						<div id="<?php echo esc_attr( $value['id'] ); ?>">
-							<div class="titledesc">
-								<div class="header">
-									<?php
-									if ( ! empty( $value['title'] ) ) {
-										echo '<h1 id="' . esc_attr( sanitize_title( $value['id'] ) ) . '-content-title">' . esc_html( $value['title'] ) . '</h1>';
-									}
-									?>
-									<a href="<?php echo esc_url( admin_url( 'admin.php?page=ang-settings&tab=general&section=starter-kit&refresh=true' ) ); ?>" class="button-secondary"><?php esc_html_e( 'Refresh', 'analogwp-templates' ); ?></a>
-								</div>
-
-							<?php
-							if ( ! empty( $value['desc'] ) ) {
-								echo '<p id="' . esc_attr( sanitize_title( $value['id'] ) ) . '-content-desc">' . wp_kses_post( $value['desc'] ) . '</p>';
-							}
-							?>
-							</div>
-							<ul class="<?php echo esc_attr( sanitize_title( $value['id'] ) ); ?>-list">
-							<?php foreach ( $kits as $key => $kit ) : ?>
-								<li class="starter-kit-<?php echo esc_attr( $key ); ?>">
-									<div>
-										<img class="kit-img" src="<?php echo esc_url( $kit['thumbnail_url'] ?? '' ); ?>" alt="<?php echo esc_attr( $kit['title'] ?? '' ); ?>"/>
-									</div>
-
-									<div>
-										<h4 class="kit-title"><?php echo esc_html( $kit['title'] ?? '' ); ?></h4>
-										<span class="kit-description"><?php echo esc_html( $kit['desc'] ?? '' ); ?></span>
-										<div class="kit-btns">
-											<a href="<?php echo esc_url( $kit['download_url'] ); ?>" class="button button-primary kit-download-btn"><?php echo esc_html( $value['download_btn_text'] ?? '' ); ?></a>
-											<a href="<?php echo esc_url( $kit['demo_url'] ); ?>" class="button button-secondary kit-demo-btn" target="_blank"><?php echo esc_html( $value['demo_btn_text'] ?? '' ); ?></a>
-										</div>
-									</div>
-								</li>
-							<?php endforeach; ?>
-							</ul>
-						</div>
 					<?php
 					break;
 

@@ -122,7 +122,7 @@ class Onboarding {
 				'id'            => 'enable-el-container-experiment',
 				'label'         => __( 'Enable Elementor container feature', 'analogwp-templates' ),
 				'description'   => __( 'The latest Style Kits version works best with flexbox containers. We will enable the Containers feature in Elementor.', 'analogwp-templates' ),
-				'label_success' => __( 'Container feature is now active', 'analogwp-templates' ),
+				'label_success' => __( 'Elementor Container feature is active', 'analogwp-templates' ),
 				'label_failed'  => __( 'Failed to activate Elementor container experiment', 'analogwp-templates' ),
 				'checked'       => true,
 				'todo'          => ! did_action( 'elementor/loaded' ) || ( method_exists( '\Analog\Utils', 'is_elementor_container' ) && ! \Analog\Utils::is_elementor_container() ),
@@ -150,9 +150,15 @@ class Onboarding {
 				'description'   => __( 'Style Kits works best with Elementor Hello theme. This will replace your currently active theme', 'analogwp-templates' ),
 				'label_success' => __( 'Hello Elementor theme is installed and activated', 'analogwp-templates' ),
 				'label_failed'  => __( 'Failed to install and activate Hello Elementor', 'analogwp-templates' ),
-				'checked'       => true,
+				// Only preselected on a fresh site (a bundled Twenty* theme); never replace a chosen theme by default.
+				'checked'       => (bool) preg_match( '/^twenty[a-z-]+$/', $current_theme ),
 				'todo'          => ( ! in_array( $needle, array_keys( $themes ), true ) || $needle !== $current_theme ),
 			);
+		}
+
+		// The base kit comes from the cloud library.
+		if ( function_exists( 'ang_library_retired' ) && ang_library_retired() ) {
+			return $steps;
 		}
 
 		// Show this option in case of base kit is not imported.
@@ -227,6 +233,7 @@ class Onboarding {
 				<div class="content-wrapper">
 					<p class="short-description description-todo <?php echo $finished ? esc_attr( 'hidden' ) : ''; ?>"><?php esc_html_e( 'Setup Elementor properly for a seamless Style Kits Experience.', 'analogwp-templates' ); ?> <a href="https://analogwp.com/docs/the-setup-wizard/" target="_blank"><?php esc_html_e( 'Learn more', 'analogwp-templates' ); ?></a></p>
 					<p class="short-description description-success <?php echo ! $finished ? esc_attr( 'hidden' ) : ''; ?>"><?php esc_html_e( 'Looks like you have everything in place.', 'analogwp-templates' ); ?></p>
+					<p class="short-description description-failed hidden"><?php esc_html_e( 'Some steps couldn’t be completed. You can try them again later with Restart wizard in Style Kits > Settings.', 'analogwp-templates' ); ?></p>
 					<div class="steps-wrapper">
 						<?php
 						foreach ( $steps as $step ) :
@@ -285,7 +292,7 @@ class Onboarding {
 				</div>
 				<div class="entry-footer">
 					<div class="prev">
-						<a href="<?php echo esc_url( admin_url( 'admin.php?page=ang-settings' ) ); ?>"><?php esc_html_e( 'Skip wizard', 'analogwp-templates' ); ?></a>
+						<a href="<?php echo esc_url( admin_url( 'admin.php?page=analogwp_templates' ) ); ?>"><?php esc_html_e( 'Skip wizard', 'analogwp-templates' ); ?></a>
 					</div>
 					<div class="next <?php echo $finished ? esc_attr( 'hidden' ) : ''; ?>">
 						<button id="start-onboarding" class="button btn-primary"><?php esc_html_e( 'Apply', 'analogwp-templates' ); ?></button>
@@ -293,7 +300,7 @@ class Onboarding {
 					<div class="next-success <?php echo ! $finished ? esc_attr( 'hidden' ) : ''; ?>">
 						<input type="hidden" name="action" value="analog_elementor_new_post">
 						<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( wp_create_nonce( 'analog_elementor_new_post_action' ) ); ?>">
-						<a href="<?php echo esc_url( admin_url( 'index.php' ) ); ?>" class="button btn-secondary"><?php esc_html_e( 'Go to Dashboard', 'analogwp-templates' ); ?></a>
+						<a href="<?php echo esc_url( admin_url( 'admin.php?page=analogwp_templates' ) ); ?>" class="button btn-secondary"><?php esc_html_e( 'Go to Library', 'analogwp-templates' ); ?></a>
 						<button type="submit" class="button btn-primary"><?php esc_html_e( 'Open a new template', 'analogwp-templates' ); ?></button>
 					</div>
 				</div>
@@ -514,6 +521,10 @@ class Onboarding {
 	 * @return bool
 	 */
 	private function import_base_kit() {
+		if ( function_exists( 'ang_library_retired' ) && ang_library_retired() ) {
+			return false;
+		}
+
 		$kit = array(
 			'id'             => 6491,
 			'title'          => 'Style Kit: Base',

@@ -196,7 +196,6 @@ class Local extends Base {
 	public function handle_import( WP_REST_Request $request ) {
 		$template_id = $request->get_param( 'template_id' );
 		$editor_id   = absint( $request->get_param( 'editor_post_id' ) );
-		$is_pro      = (bool) $request->get_param( 'is_pro' );
 		$site_id     = $request->get_param( 'site_id' );
 		$kit_info    = $request->get_param( 'kit' );
 
@@ -212,10 +211,6 @@ class Local extends Base {
 			);
 		}
 
-		if ( $is_pro && ! Utils::has_valid_license() ) {
-			return new WP_Error( 'license_error', __( 'Invalid or expired license provided.', 'analogwp-templates' ) );
-		}
-
 		if ( $editor_id ) {
 			\update_post_meta( $editor_id, '_ang_import_type', 'elementor' );
 			\update_post_meta( $editor_id, '_ang_template_id', $template_id );
@@ -229,7 +224,6 @@ class Local extends Base {
 			array(
 				'template_id'    => $template_id,
 				'editor_post_id' => $editor_id ? $editor_id : false,
-				'license'        => Utils::get_license_key(),
 				'method'         => 'elementor',
 				'site_id'        => $site_id,
 			)
@@ -423,10 +417,6 @@ class Local extends Base {
 
 		$method = $with_page ? 'page' : 'library';
 
-		if ( isset( $template['is_pro'] ) && $template['is_pro'] && ! Utils::has_valid_license() ) {
-			return new WP_Error( 'license_error', __( 'Invalid or expired license provided.', 'analogwp-templates' ) );
-		}
-
 		// Initiate template import.
 		$obj = new Analog_Importer();
 
@@ -434,7 +424,6 @@ class Local extends Base {
 			array(
 				'template_id'    => $template['id'],
 				'editor_post_id' => false,
-				'license'        => Utils::get_license_key(),
 				'method'         => $method,
 				'site_id'        => $site_id,
 			)
@@ -476,9 +465,8 @@ class Local extends Base {
 	public function get_settings() {
 		$options = Options::get_instance()->get();
 
-		if ( ! Utils::current_user_can_manage_kits() ) {
-			unset( $options['ang_license_key'] );
-		}
+		// Old Pro licence data stays stored until the 2.8.0 upgrade runs; never expose it.
+		unset( $options['ang_license_key'], $options['ang_license_key_status'] );
 
 		return new WP_REST_Response( $options, 200 );
 	}
@@ -697,10 +685,6 @@ class Local extends Base {
 				return new WP_Error( 'kit_permission_error', __( 'You are not allowed to import Style Kits.', 'analogwp-templates' ) );
 			}
 
-			if ( isset( $kit['is_pro'] ) && $kit['is_pro'] && ! Utils::has_valid_license() ) {
-				return new WP_Error( 'kit_import_error', __( 'Invalid license provided.', 'analogwp-templates' ) );
-			}
-
 			$kit_manager = new Manager();
 			$import      = $kit_manager->import_kit( $kit );
 
@@ -769,13 +753,7 @@ class Local extends Base {
 			);
 		}
 
-		$license = Utils::get_license_key();
-
-		if ( isset( $block['is_pro'] ) && $block['is_pro'] && ! Utils::has_valid_license() ) {
-			return new WP_Error( 'block_import_error', __( 'Invalid license provided.', 'analogwp-templates' ) );
-		}
-
-		$raw_data = Remote::get_instance()->get_block_content( $block['id'], $license, $method, $block['siteID'] );
+		$raw_data = Remote::get_instance()->get_block_content( $block['id'], '', $method, $block['siteID'] );
 		$importer = new Analog_Importer();
 
 		$data = $importer->get_data(

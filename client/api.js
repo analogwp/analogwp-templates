@@ -106,24 +106,6 @@ export async function requestSettingUpdate( key, value ) {
 	} ).then( response => response );
 }
 
-export async function requestLicenseInfo( action = 'check' ) {
-	return await apiFetch( {
-		path: '/agwp/v1/license',
-		method: 'post',
-		data: {
-			action,
-		},
-	} ).then( response => {
-		return response;
-	} );
-}
-
-export async function getLicenseStatus() {
-	return await apiFetch( { path: '/agwp/v1/license/status' } ).then(
-		response => response
-	);
-}
-
 export async function requestElementorImport( template, kit ) {
 	let elementsLength = elementor.elements.length;
 
@@ -147,7 +129,6 @@ export async function requestElementorImport( template, kit ) {
 		data: {
 			template_id: template.id,
 			editor_post_id: editorId,
-			is_pro: template.is_pro,
 			site_id: template.site_id || false,
 			kit,
 		},

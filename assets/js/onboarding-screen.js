@@ -2,19 +2,12 @@
 ( function( $, data ) {
 	$(
 		function() {
-			function switchContent( stepsLength, currentIndex ) {
-				if ( ( stepsLength - 1 ) !== currentIndex ) {
-					return;
-				}
-				const elDesc = $( '.analog-welcome-screen .description-todo' );
-				const elDescSuccess = $( '.analog-welcome-screen .description-success' );
-				const elNextNav = $( '.analog-welcome-screen .next' );
-				const elNextSuccessNav = $( '.analog-welcome-screen .next-success' );
+			function finish( hasFailed ) {
+				const screen = $( '.analog-welcome-screen' );
 
-				elDesc.toggleClass( 'hidden' );
-				elDescSuccess.toggleClass( 'hidden' );
-				elNextNav.toggleClass( 'hidden' );
-				elNextSuccessNav.toggleClass( 'hidden' );
+				screen.find( '.description-todo, .next' ).addClass( 'hidden' );
+				screen.find( hasFailed ? '.description-failed' : '.description-success' ).removeClass( 'hidden' );
+				screen.find( '.next-success' ).removeClass( 'hidden' );
 			}
 
 			function processOnboarding( e ) {
@@ -43,6 +36,8 @@
 					}
 				);
 
+				let hasFailed = false;
+
 				for ( let currentIndex = 0; currentIndex < steps.length; currentIndex++ ) {
 					const step = steps[ currentIndex ];
 
@@ -53,12 +48,10 @@
 
 					if ( stepControl.length && ! stepValue ) {
 						stepParent.hide();
-						switchContent( steps.length, currentIndex );
 						continue;
 					}
 
 					if ( ! stepControl.length ) {
-						switchContent( steps.length, currentIndex );
 						continue;
 					}
 
@@ -85,16 +78,20 @@
 								stepValue,
 							},
 						} ).fail( function() {
+							hasFailed = true;
 							stepInProcess.toggleClass( 'current' );
 							stepFailed.toggleClass( 'current' );
 						} ).done( function() {
 							stepInProcess.toggleClass( 'current' );
 							stepSuccess.toggleClass( 'current' );
 						} );
-
-						switchContent( steps.length, currentIndex );
 					}, 10 );
 				}
+
+				// Runs after every step above (each request is synchronous).
+				setTimeout( function() {
+					finish( hasFailed );
+				}, 20 );
 
 				// eslint-disable-next-line no-mixed-spaces-and-tabs
 				  return false;

@@ -7,10 +7,6 @@
 
 namespace Analog\Settings;
 
-use Analog\Options;
-use Analog\Utils;
-use AnalogPro\LicenseManager;
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -23,7 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 function register_menu() {
 	$permission = 'manage_options';
 	if ( has_filter( 'ang_user_roles_enabled', '__return_true' ) ) {
-		$permission = 'read';
+		// Same capability the library import endpoints require; User Roles can still hide it per role.
+		$permission = 'edit_posts';
 	}
 
 	$menu_slug = 'analogwp_templates';
@@ -63,51 +60,10 @@ function register_menu() {
 		'style-kits',
 		'Analog\Elementor\Kit\ang_kits_list'
 	);
-
-	if ( ! defined( 'ANG_PRO_VERSION' ) ) {
-		add_submenu_page(
-			$menu_slug,
-			'',
-			'<img width="12" src="' . esc_url( ANG_PLUGIN_URL . 'assets/img/triangle.svg' ) . '"> ' . __( 'Go Pro', 'analogwp-templates' ),
-			'manage_options',
-			'go_style_kits_pro',
-			__NAMESPACE__ . '\handle_external_redirects'
-		);
-	}
 }
 
 add_action( 'admin_menu', __NAMESPACE__ . '\register_menu' );
 
-/**
- * Redirect external links.
- *
- * Fired by `admin_init` action.
- *
- * @since 1.6
- * @access public
- */
-function handle_external_redirects() {
-	$page = filter_input( INPUT_GET, 'page', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
-
-	if ( empty( $page ) ) {
-		return;
-	}
-
-	if ( 'go_style_kits_pro' === $page ) {
-		add_filter(
-			'allowed_redirect_hosts',
-			static function ( $hosts ) {
-				$hosts[] = 'analogwp.com';
-
-				return $hosts;
-			}
-		);
-
-		wp_safe_redirect( Utils::get_pro_link( array( 'utm_source' => 'wp-menu' ) ) );
-		exit();
-	}
-}
-add_action( 'admin_init', __NAMESPACE__ . '\handle_external_redirects' );
 
 /**
  * Handle saving of settings.
@@ -123,8 +79,7 @@ function save_settings() {
 	if ( null === $current_section_in ) {
 		$current_section_in = filter_input( INPUT_GET, 'section', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
 	}
-	$has_save           = null !== filter_input( INPUT_POST, 'save', FILTER_DEFAULT );
-	$has_license_action = null !== filter_input( INPUT_POST, 'ang-license_activate', FILTER_DEFAULT );
+	$has_save = null !== filter_input( INPUT_POST, 'save', FILTER_DEFAULT );
 
 	// We should only save on the settings page.
 	if ( ! is_admin() || 'ang-settings' !== $page ) {
@@ -145,7 +100,7 @@ function save_settings() {
 	// Save settings if data has been posted.
 	if ( '' !== $ang_current_section && apply_filters( "ang_save_settings_{$ang_current_tab}_{$ang_current_section}", $has_save ) ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 		Admin_Settings::save();
-	} elseif ( '' === $ang_current_section && apply_filters( "ang_save_settings_{$ang_current_tab}", $has_save || $has_license_action ) ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+	} elseif ( '' === $ang_current_section && apply_filters( "ang_save_settings_{$ang_current_tab}", $has_save ) ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 		Admin_Settings::save();
 	}
 }
@@ -208,60 +163,3 @@ function create_options() {
 }
 add_action( 'init', 'Analog\Settings\create_options' );
 
-
-/**
- * Adds a notice for the Freemius transition conditionally for existing EDD Users.
- *
- * @return void
- */
-function sk_freemius_switch_notice() {
-	$options = Options::get_instance();
-
-	if ( $options->get( 'ang_license_key' ) && class_exists( LicenseManager::class ) && ! method_exists( LicenseManager::class, 'get_freemius_product_query_data' ) ) {
-		$message      = sprintf(
-			'<strong>%1$s</strong> %2$s <a href="mailto:%3$s">%3$s</a> %4$s',
-			esc_html__( 'Style Kits is switching to a new experience for our Pro plugin,', 'analogwp-templates' ),
-			esc_html__( 'that in turn requires us to move away from our old licensing system. If you are an existing Style Kits Pro user please email us at', 'analogwp-templates' ),
-			esc_html( 'support@analogwp.com' ),
-			esc_html__( 'and include your license key so we can help with a smooth transition.', 'analogwp-templates' )
-		);
-		$html_message = sprintf( '<div class="error">%s</div>', wpautop( $message ) );
-
-		echo wp_kses_post( $html_message );
-	}
-}
-add_action( 'admin_notices', __NAMESPACE__ . '\sk_freemius_switch_notice' );
-
-/**
- * Adds Freemius license notice for existing EDD SK Pro users.
- *
- * @param array $settings
- * @return array
- */
-function sk_add_freemius_switch_settings_notice( $settings ) {
-	$settings = array_merge(
-		array(
-			array(
-				'type'  => 'title',
-				'id'    => 'ang_freemius_license_switch_notice',
-				'title' => __( 'Experience the all new Style Kits Pro', 'analogwp-templates' ),
-				'desc'  => sprintf(
-					'<strong>%1$s</strong> %2$s <a href="mailto:%3$s">%3$s</a> %4$s <br/><br/> %5$s',
-					esc_html__( 'Style Kits is switching to a new experience for our Pro plugin,', 'analogwp-templates' ),
-					esc_html__( 'that in turn requires us to move away from our old licensing system. If you are an existing Style Kits Pro user please email us at', 'analogwp-templates' ),
-					esc_html( 'support@analogwp.com' ),
-					esc_html__( 'and include your license key so we can help with a smooth transition.', 'analogwp-templates' ),
-					esc_html__( 'Please also know that coming future updates are now moved to this new licensing system and once you migrate to it everything else will work as is and better while with this switch we are working hard to bring you a more fine-tuned experience and all the more support for latest of Elementor.', 'analogwp-templates' )
-				),
-			),
-			array(
-				'type' => 'sectionend',
-				'id'   => 'ang_freemius_license_switch_notice',
-			),
-		),
-		$settings
-	);
-
-	return $settings;
-}
-add_filter( 'ang_license_settings', __NAMESPACE__ . '\sk_add_freemius_switch_settings_notice' );

@@ -100,7 +100,7 @@ const ChildContainer = styled.ul`
 			transform: translateY(20px);
 			opacity: 0;
 
-			+ button, + .ang-promo {
+			+ button {
 				margin-top: 10px;
 				text-decoration: none;
 			}
@@ -214,7 +214,6 @@ export default class StyleKits extends React.Component {
 			href: addQueryArgs( 'admin.php', { page: 'style-kits' } ),
 		};
 
-		const isValid = ( isPro ) => ! ( isPro && AGWP.license.status !== 'valid' );
 		const fallbackImage = AGWP.pluginURL + 'assets/img/placeholder.svg';
 
 		return (
@@ -248,9 +247,6 @@ export default class StyleKits extends React.Component {
 							<li key={ kit.id + '-' + kit.site_id }>
 								<Card>
 									<CardBody>
-										{ kit.is_pro && (
-											<span className="pro">{ __( 'Pro', 'analogwp-templates' ) }</span>
-										) }
 										<figure>
 											<img src={ kit.image || fallbackImage } alt={ kit.title } />
 
@@ -267,21 +263,13 @@ export default class StyleKits extends React.Component {
 													</Button>
 												) }
 
-												{ ! isValid( kit.is_pro ) && (
-													<a className="ang-promo" href="https://analogwp.com/style-kits-pro/?utm_medium=plugin&utm_source=library&utm_campaign=style+kits+pro" target="_blank">
-														<Button isPrimary>{ __( 'Go Pro', 'analogwp-templates' ) }</Button>
-													</a>
-												) }
-
-												{ isValid( kit.is_pro ) && (
-													<NotificationConsumer>
-														{ ( { add } ) => (
-															<Button isPrimary
-																onClick={ () => this.handleImport( kit, add, true ) }
-															>{ __( 'Import', 'analogwp-templates' ) }</Button>
-														) }
-													</NotificationConsumer>
-												) }
+												<NotificationConsumer>
+													{ ( { add } ) => (
+														<Button isPrimary
+															onClick={ () => this.handleImport( kit, add, true ) }
+														>{ __( 'Import', 'analogwp-templates' ) }</Button>
+													) }
+												</NotificationConsumer>
 											</div>
 										</figure>
 									</CardBody>

@@ -7,7 +7,6 @@ import { NotificationConsumer } from '../Notifications';
 import Star from '../icons/star';
 import Popup from '../popup';
 import Loader from '../icons/loader';
-import ProModal from '../ProModal';
 import Empty from '../helpers/Empty';
 
 const { decodeEntities } = wp.htmlEntities;
@@ -106,9 +105,6 @@ const Container = styled.div`
 			button {
 				transform: translateY(20px);
 				opacity: 0;
-			}
-			.ang-promo {
-				text-decoration: none;
 			}
 		}
 	}
@@ -228,11 +224,9 @@ const Container = styled.div`
 const BlockList = ( { state, importBlock, favorites, makeFavorite } ) => {
 	const context = React.useContext( AnalogContext );
 
-	const filteredBlocks = context.state.blocks.filter( block => ! ( AGWP.license.status !== 'valid' && context.state.showFree && Boolean( block.is_pro ) ) );
+	const filteredBlocks = context.state.blocks;
 
 	const fallbackImg = AGWP.pluginURL + 'assets/img/placeholder.svg';
-
-	const isValid = ( isPro ) => ! ( isPro && AGWP.license.status !== 'valid' );
 
 	// Masonry breakpoints.
 	const breakpointColumnsObj = {
@@ -322,10 +316,6 @@ const BlockList = ( { state, importBlock, favorites, makeFavorite } ) => {
 
 			<Container className="blocks-area">
 
-				{ AGWP.license.status !== 'valid' && (
-					<ProModal />
-				) }
-
 				{ ! context.state.syncing && context.state.blocks.length < 1 && (
 					<Empty text={ AGWP.isContainer ? __( 'No patterns found', 'analogwp-templates' ) : __( 'No blocks found', 'analogwp-templates' ) } />
 				) }
@@ -355,10 +345,6 @@ const BlockList = ( { state, importBlock, favorites, makeFavorite } ) => {
 							<div key={ block.id }>
 								<Card>
 									<CardBody>
-										{ block.is_pro && (
-											<span className="pro">{ __( 'Pro', 'analogwp-templates' ) }</span>
-										) }
-
 										<figure>
 											<img
 												src={ getScreenshot( block ) }
@@ -369,21 +355,16 @@ const BlockList = ( { state, importBlock, favorites, makeFavorite } ) => {
 											/>
 
 											<div className="actions">
-												{ ! isValid( block.is_pro ) && (
-													<a className="ang-promo" href="https://analogwp.com/style-kits-pro/?utm_medium=plugin&utm_source=library&utm_campaign=style+kits+pro" target="_blank">
-														<Button isPrimary>{ __( 'Go Pro', 'analogwp-templates' ) }</Button>
-													</a>
-												) }
-												{ isValid( block.is_pro ) && requiresElementorPro && (
-													<a className="ang-requirements" href="https://analogwp.com/style-kits-pro/?utm_medium=plugin&utm_source=library&utm_campaign=style+kits+pro" target="_blank">
+												{ requiresElementorPro && (
+													<div className="ang-requirements">
 														<img className="required-logo" src={ AGWP.pluginURL + '/assets/img/elementor.svg' } />
 														<h4 className="title">Elementor PRO</h4>
 														<p className="description">This pattern is using Elementor PRO widgets.</p>
-													</a>
+													</div>
 												) }
 												<NotificationConsumer>
 													{ ( { add } ) => (
-														! requiresElementorPro && isValid( block.is_pro ) && (
+														! requiresElementorPro && (
 															<Button isPrimary onClick={ () => importBlock( block, add ) }>
 																{ __( 'Import', 'analogwp-templates' ) }
 															</Button>
@@ -409,7 +390,6 @@ const BlockList = ( { state, importBlock, favorites, makeFavorite } ) => {
 									{ ! AGWP.isContainer && <CardFooter>
 										<div className="content">
 											<h3>{ decodeEntities( block.title ) }</h3>
-											{ block.is_pro && <span className="pro">{ __( 'Pro', 'analogwp-templates' ) }</span> }
 										</div>
 									</CardFooter> }
 								</Card>

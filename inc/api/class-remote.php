@@ -19,52 +19,10 @@ defined( 'ABSPATH' ) || exit;
  * @package Analog\API
  */
 class Remote extends Base {
-	const STORE_URL = 'https://analogwp.com/';
-
 	/**
-	 * API template URL.
-	 * Holds the URL for getting a single template data.
-	 *
-	 * @var string API template URL.
+	 * Default library API host. Change with the `analog/api/store_url` filter.
 	 */
-	private static $template_url = self::STORE_URL . 'wp-json/analogwp/v1/templates/%d';
-
-	/**
-	 * Style kits API endpoint.
-	 *
-	 * @since 1.3.4
-	 * @var string API endpoint for style kits.
-	 */
-	private static $kits_endpoint = self::STORE_URL . 'wp-json/analogwp/v2/stylekits/';
-
-	/**
-	 * Blocks API endpoint.
-	 *
-	 * @since 1.4.0
-	 * @var string API endpoint for style kits.
-	 */
-	private static $blocks_endpoint = self::STORE_URL . 'wp-json/analogwp/v1/blocks/';
-
-	/**
-	 * Patterns API endpoint.
-	 *
-	 * @var string
-	 */
-	private static $patterns_endpoint = self::STORE_URL . 'wp-json/analogwp/v1/patterns/';
-
-	/**
-	 * Starter Kits API endpoint.
-	 *
-	 * @var string
-	 */
-	private static $starterkits_endpoint = self::STORE_URL . 'wp-json/analogwp/v1/starterkits/';
-
-	/**
-	 * Starter Kits transient key.
-	 *
-	 * @var array
-	 */
-	public static $starterkits_transient_key = 'analogwp_starterkits_info';
+	const STORE_URL = 'https://preview.analogwp.com/';
 
 	/**
 	 * Common API call args.
@@ -101,18 +59,55 @@ class Remote extends Base {
 	}
 
 	/**
+	 * Full URL for a library API route.
+	 *
+	 * @param string $route Route under wp-json/analogwp/, e.g. `v1/blocks/12`.
+	 * @return string
+	 */
+	public static function url( $route ) {
+		/**
+		 * Filters the library API host.
+		 *
+		 * @param string $store_url Base URL, with trailing slash.
+		 */
+		$store_url = apply_filters( 'analog/api/store_url', self::STORE_URL ); // phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores
+
+		return trailingslashit( $store_url ) . 'wp-json/analogwp/' . $route;
+	}
+
+	/**
+	 * Library listing with no items, served once the library is retired.
+	 *
+	 * @return array
+	 */
+	public static function empty_library() {
+		return array(
+			'timestamp' => time(),
+			'library'   => array(
+				'templates'     => array(),
+				'blocks'        => array(),
+				'stylekits'     => array(),
+				'template_kits' => array(),
+			),
+		);
+	}
+
+	/**
+	 * Error returned for imports once the library is retired.
+	 *
+	 * @return \WP_Error
+	 */
+	public static function retired_error() {
+		return new \WP_Error( 'library_retired', \Analog\Sunset::headline() );
+	}
+
+	/**
 	 * Returns API endpoint for remote library, changes if container experiment is active.
 	 *
 	 * @return string
 	 */
 	public static function api_endpoint() {
-		$endpoint = self::STORE_URL . 'wp-json/analogwp/v2/info/';
-
-		if ( Utils::is_container() ) {
-			$endpoint = self::STORE_URL . 'wp-json/analogwp/v3/info/';
-		}
-
-		return $endpoint;
+		return self::url( Utils::is_container() ? 'v3/info/' : 'v2/info/' );
 	}
 
 	/**
@@ -122,6 +117,11 @@ class Remote extends Base {
 	 * @return void
 	 */
 	public static function set_templates_info( $force_update = false ) {
+		if ( ang_library_retired() ) {
+			delete_transient( self::transient_key() );
+			return;
+		}
+
 		$transient = get_transient( self::transient_key() );
 
 		if ( ! $transient || $force_update ) {
@@ -138,6 +138,10 @@ class Remote extends Base {
 	 * @return array
 	 */
 	public function get_templates_info( $force_update = false ) {
+		if ( ang_library_retired() ) {
+			return self::empty_library();
+		}
+
 		if ( ! get_transient( self::transient_key() ) || $force_update ) {
 			self::set_templates_info( true );
 		}
@@ -152,6 +156,10 @@ class Remote extends Base {
 	 */
 	public static function request_remote_templates_info( $force_update ) {
 		global $wp_version;
+
+		if ( ang_library_retired() ) {
+			return self::empty_library();
+		}
 
 		$body_args = apply_filters( 'analog/api/get_templates/body_args', self::$api_call_args ); // @codingStandardsIgnoreLine
 
@@ -175,29 +183,27 @@ class Remote extends Base {
 	 * Get Block content.
 	 *
 	 * @param int      $block_id    Block ID.
-	 * @param string   $license     Customer license.
+	 * @param string   $license     Unused, kept for compatibility.
 	 * @param string   $method      Whether being imported from Elementor, or library.
 	 * @param int|bool $site_id     Site ID to fetch Remote template from.
 	 * @return mixed|\WP_Error
 	 */
 	public function get_block_content( $block_id, $license, $method, $site_id ) {
-		$block_id = absint( $block_id );
-		$url      = self::$blocks_endpoint . $block_id;
-
-		if ( Utils::is_container() ) {
-			$url = self::$patterns_endpoint . $block_id;
+		if ( ang_library_retired() ) {
+			return self::retired_error();
 		}
+
+		$block_id = absint( $block_id );
+		$url      = self::url( ( Utils::is_container() ? 'v1/patterns/' : 'v1/blocks/' ) . $block_id );
 
 		$body_args = apply_filters( 'analog/api/get_block_content/body_args', self::$api_call_args ); // @codingStandardsIgnoreLine
 		$body_args = array_merge(
 			$body_args,
 			array(
-				'license' => $license,
 				'url'     => home_url(),
 				'method'  => $method,
 				'site_id' => $site_id,
-			),
-			Utils::get_freemius_product_query_data()
+			)
 		);
 
 		$response = wp_remote_get(
@@ -241,18 +247,20 @@ class Remote extends Base {
 	 * @return array|mixed|object
 	 */
 	public function get_stylekit_data( $kit ) {
-		$url = self::$kits_endpoint . absint( $kit['id'] );
+		if ( ang_library_retired() ) {
+			return self::retired_error();
+		}
+
+		$url = self::url( 'v2/stylekits/' . absint( $kit['id'] ) );
 
 		global $wp_version;
 		$body_args = apply_filters( 'analog/api/get_stylekits_data/body_args', self::$api_call_args ); // @codingStandardsIgnoreLine
 		$body_args = array_merge(
 			$body_args,
 			array(
-				'license' => Utils::get_license_key(),
 				'url'     => home_url(),
 				'site_id' => $kit['site_id'],
-			),
-			Utils::get_freemius_product_query_data()
+			)
 		);
 
 		$request = wp_remote_get(
@@ -275,24 +283,26 @@ class Remote extends Base {
 	 * Get a single template content.
 	 *
 	 * @param int      $template_id Template ID.
-	 * @param string   $license Customer license.
+	 * @param string   $license Unused, kept for compatibility.
 	 * @param string   $method Whether being imported from Elementor, library, or page.
 	 * @param int|bool $site_id Site ID to fetch Remote template from.
 	 * @return mixed|\WP_Error
 	 */
 	public function get_template_content( $template_id, $license, $method = 'elementor', $site_id = false ) {
-		$url = sprintf( self::$template_url, $template_id );
+		if ( ang_library_retired() ) {
+			return self::retired_error();
+		}
+
+		$url = self::url( 'v1/templates/' . absint( $template_id ) );
 
 		$body_args = apply_filters( 'analog/api/get_template_content/body_args', self::$api_call_args ); // @codingStandardsIgnoreLine
 		$body_args = array_merge(
 			$body_args,
 			array(
-				'license' => $license,
 				'url'     => home_url(),
 				'method'  => $method,
 				'site_id' => $site_id,
-			),
-			Utils::get_freemius_product_query_data()
+			)
 		);
 
 		$response = wp_remote_get(
@@ -327,61 +337,6 @@ class Remote extends Base {
 		return $template_content;
 	}
 
-	/**
-	 * Retrieve starter kits and save as a transient.
-	 *
-	 * @param boolean $force_update Force new info from remote API.
-	 * @return void
-	 */
-	public static function set_starterkits_info( $force_update = false ) {
-		$transient = get_transient( self::$starterkits_transient_key );
-
-		if ( ! $transient || $force_update ) {
-			$info = self::request_remote_starterkits_info( $force_update );
-			set_transient( self::$starterkits_transient_key, $info, DAY_IN_SECONDS );
-		}
-	}
-
-	/**
-	 * Get Starter kits info.
-	 *
-	 * @param boolean $force_update Force new info from remote API.
-	 *
-	 * @return array
-	 */
-	public function get_starterkits_info( $force_update = false ) {
-		if ( ! get_transient( self::$starterkits_transient_key ) || $force_update ) {
-			self::set_starterkits_info( true );
-		}
-		return get_transient( self::$starterkits_transient_key );
-	}
-
-	/**
-	 * Fetch starter kits info.
-	 *
-	 * @param boolean $force_update Force update.
-	 * @return array $response AnalogWP Starter Kits.
-	 */
-	public static function request_remote_starterkits_info( $force_update ) {
-		global $wp_version;
-
-		$body_args = apply_filters( 'analog/api/get_starterkits/body_args', self::$api_call_args ); // @codingStandardsIgnoreLine
-
-		if ( $force_update ) {
-			$body_args['force_update'] = $force_update;
-		}
-
-		$request = wp_remote_get(
-			self::$starterkits_endpoint,
-			array(
-				'timeout'    => $force_update ? 25 : 10,
-				'user-agent' => 'WordPress/' . $wp_version . '; ' . home_url(),
-				'body'       => $body_args,
-			)
-		);
-
-		return json_decode( wp_remote_retrieve_body( $request ), true );
-	}
 }
 
 new Remote();

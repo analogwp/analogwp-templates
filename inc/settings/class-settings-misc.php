@@ -51,15 +51,6 @@ class Misc extends Settings_Page {
 					'checkboxgroup' => 'start',
 				),
 				array(
-					'title'         => __( 'Usage Data Tracking', 'analogwp-templates' ),
-					'desc'          => __( 'Opt-in to share plugin usage data with us, including your site URL and admin email, and to receive updates', 'analogwp-templates' ),
-					'id'            => 'ang_data_collection',
-					'default'       => false,
-					'type'          => 'checkbox',
-					'checkboxgroup' => 'start',
-					'desc_tip'      => '<a class="ang-link" href="https://analogwp.com/docs/what-usage-data-is-tracked-by-style-kits/" target="_blank">' . __( 'More Info', 'analogwp-templates' ) . '</a>',
-				),
-				array(
 					'title'         => __( 'Remove Data on Uninstall', 'analogwp-templates' ),
 					'desc'          => __( 'Check this box to remove all data stored by Style Kit for Elementor plugin, including license info, user settings, import history etc. Any imported or manually saved Style Kits are not removed.', 'analogwp-templates' ),
 					'id'            => 'remove_on_uninstall',

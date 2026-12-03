@@ -350,23 +350,6 @@
 	margin: 0;
 }
 
-#analogwp-templates .templates-list .pro,
-#analogwp-templates .stylekit-list .pro,
-#analogwp-templates .block-list .pro{
-	position: absolute;
-	top: -8px;
-	right: -8px;
-	z-index: 9999;
-	border-radius: 4px;
-	letter-spacing: .5px;
-	text-transform: uppercase;
-	font-size: 14px;
-	padding: 8px 16px;
-	background-color: var(--ang-dark-bg);
-	color: #fff;
-	text-align: center;
-}
-
 #analogwp-templates li .components-card__footer .tags {
 	color: #565D65;
 	text-transform: capitalize;
@@ -893,52 +876,6 @@
 #analogwp-blocks .inner-popup-content .form-row {
 	display: flex;
 	align-items: center;
-}
-
-#analogwp-templates .pro-modal-container,
-#analogwp-blocks .pro-modal-container {
-	background: var(--ang-sec-bg);
-	color: var(--ang-main-text);
-	padding: 8px 8px;
-	display: flex;
-	justify-content: center;
-	gap: 8px;
-	align-items: center;
-	margin-bottom: 24px;
-	border-radius: 6px;
-}
-
-#analogwp-templates .pro-modal-container p,
-#analogwp-blocks .pro-modal-container p {
-	font-size: 15px;
-	margin: 0;
-}
-
-#analogwp-templates .pro-modal-container span,
-#analogwp-blocks .pro-modal-container span {
-	font-weight: bold;
-}
-
-#analogwp-templates .pro-modal-container button,
-#analogwp-blocks .pro-modal-container button {
-	border: 3px solid transparent;
-	background: var(--ang-primary);
-	border-radius: 6px;
-	padding: 0;
-	box-shadow: none;
-}
-
-#analogwp-templates .pro-modal-container button:active,
-#analogwp-blocks .pro-modal-container button:active {
-	background: transparent;
-}
-
-#analogwp-templates .pro-modal-container a,
-#analogwp-blocks .pro-modal-container a {
-	display: inline-block;
-	font-weight: bold;
-	text-decoration: underline;
-	color: var(--ang-main-text);
 }
 
 #analogwp-templates .notifications-container,

@@ -701,10 +701,6 @@ class Manager {
 	 * @return WP_Error|array
 	 */
 	public function import_kit( $kit ) {
-		if ( isset( $kit['is_pro'] ) && $kit['is_pro'] && ! Utils::has_valid_license() ) {
-			return new WP_Error( 'import_error', 'Invalid license provided.' );
-		}
-
 		$remote_kit = Remote::get_instance()->get_stylekit_data( $kit );
 
 		if ( is_wp_error( $remote_kit ) ) {

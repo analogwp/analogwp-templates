@@ -10,7 +10,7 @@
  * Plugin Name: Style Kits for Elementor
  * Plugin URI:  https://analogwp.com/
  * Description: Style Kits extends the Elementor theme styles editor with more global styling options. Boost your design workflow in Elementor with intuitive global controls and theme style presets.
- * Version:     2.7.0
+ * Version:     2.8.0
  * Author:      AnalogWP
  * Author URI:  https://analogwp.com/
  * License:     GPL2
@@ -28,13 +28,51 @@ defined( 'ABSPATH' ) || exit;
 define( 'ANG_ELEMENTOR_MINIMUM', '3.32.0' );
 define( 'ANG_PHP_MINIMUM', '7.4' );
 define( 'ANG_WP_MINIMUM', '6.6' );
-define( 'ANG_VERSION', '2.7.0' );
+define( 'ANG_VERSION', '2.8.0' );
 define( 'ANG_TEXT_DOMAIN', 'analogwp-templates' );
 define( 'ANG_LEGACY_TEXT_DOMAIN', 'ang' );
 define( 'ANG_PLUGIN_FILE', __FILE__ );
 define( 'ANG_PLUGIN_URL', plugin_dir_url( ANG_PLUGIN_FILE ) );
 define( 'ANG_PLUGIN_DIR', plugin_dir_path( ANG_PLUGIN_FILE ) );
 define( 'ANG_PLUGIN_BASE', plugin_basename( ANG_PLUGIN_FILE ) );
+
+/**
+ * Last day the cloud library is served (UTC). From the next day the plugin stops calling it.
+ */
+if ( ! defined( 'ANG_LIBRARY_SUNSET' ) ) {
+	define( 'ANG_LIBRARY_SUNSET', '2027-05-31' );
+}
+
+/**
+ * Cloud library sunset date, formatted for display.
+ *
+ * @since 2.8.0
+ * @return string
+ */
+function ang_library_sunset_date() {
+	return wp_date( get_option( 'date_format' ), strtotime( ANG_LIBRARY_SUNSET . ' 12:00:00 UTC' ), new DateTimeZone( 'UTC' ) );
+}
+
+/**
+ * Whether the cloud library has been retired.
+ *
+ * @since 2.8.0
+ * @return bool
+ */
+function ang_library_retired() {
+	$retired = time() > strtotime( ANG_LIBRARY_SUNSET . ' 23:59:59 UTC' );
+
+	/**
+	 * Filters whether the cloud library is retired.
+	 *
+	 * @param bool $retired Retired state.
+	 */
+	return (bool) apply_filters( 'analog/library/retired', $retired ); // phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores
+}
+
+// Style Kits Pro is now part of this plugin: stop and retire the old add-on.
+require_once ANG_PLUGIN_DIR . 'inc/pro/class-legacy-pro.php';
+\Analog\Pro\Legacy_Pro::register();
 
 /**
  * Handles plugin activation.
@@ -252,11 +290,12 @@ if ( ! function_exists( 'sk_fs' ) ) {
 					'type'           => 'plugin',
 					'public_key'     => 'pk_e05579cda0ad78db31e94616185cc',
 					'is_premium'     => false,
-					'has_addons'     => true,
+					'has_addons'     => false,
 					'has_paid_plans' => false,
 					'menu'           => array(
 						'slug'       => 'analogwp_templates',
-						'first-path' => 'admin.php?page=analog_onboarding&from=freemius',
+						// After opt-in or skip; the wizard has already run on activation.
+						'first-path' => 'admin.php?page=analogwp_templates',
 						'account'    => false,
 						'support'    => false,
 						'contact'    => false,
@@ -271,6 +310,24 @@ if ( ! function_exists( 'sk_fs' ) ) {
 
 	// Init Freemius.
 	sk_fs();
+	// Style Kits logo on the opt-in screen instead of Freemius's generic icon.
+	sk_fs()->add_filter(
+		'plugin_icon',
+		static function () {
+			return ANG_PLUGIN_DIR . 'assets/img/analog.svg';
+		}
+	);
+	// There are no paid plans; never show Freemius's trial promotion (sites may still have an old trial flag stored).
+	sk_fs()->add_filter( 'show_trial', '__return_false' );
+	// And drop one Freemius already saved, which would otherwise stay until dismissed.
+	add_action(
+		'admin_init',
+		static function () {
+			if ( sk_fs()->is_in_trial_promotion() ) {
+				sk_fs()->remove_sticky( 'trial_promotion' );
+			}
+		}
+	);
 	// Signal that SDK was initiated.
 	do_action( 'sk_fs_loaded' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 }

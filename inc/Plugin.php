@@ -83,6 +83,7 @@ final class Plugin {
 		( new Consumer() )->register();
 		( new Notices() )->register();
 		( new Delta_Promo() )->register();
+		Sunset::register();
 		( new Google_Fonts() )->register();
 
 		// Migrations.
@@ -165,15 +166,10 @@ final class Plugin {
 			'ajaxurl'                 => admin_url( 'admin-ajax.php' ),
 			'favorites'               => $favorites,
 			'blockFavorites'          => $block_favorites,
-			'isPro'                   => Utils::is_pro(),
 			'version'                 => ANG_VERSION,
 			'elementorURL'            => admin_url( 'edit.php?post_type=elementor_library' ),
 			'debugMode'               => ( defined( 'ANALOG_DEV_DEBUG' ) && ANALOG_DEV_DEBUG ),
 			'pluginURL'               => ANG_PLUGIN_URL,
-			'license'                 => Utils::has_pro() ? array(
-				'status'  => Utils::get_license_status(),
-				'message' => get_transient( 'ang_license_message' ),
-			) : false,
 			'installed_kits'          => Utils::imported_remote_kits(),
 			'globalKit'               => array(
 				array(
@@ -183,6 +179,8 @@ final class Plugin {
 			),
 			'adminURL'                => admin_url( 'admin.php?page=ang-settings&tab=general#global_kit' ),
 			'blockMediaURL'           => 'https://ss.analogwp.com/',
+			'librarySunset'           => ang_library_retired() ? Sunset::headline() . ' ' . Sunset::details() : Sunset::headline(),
+			'libraryRetired'          => ang_library_retired(),
 			'isGlobalSkEnabled'       => (bool) Options::get_instance()->get( 'use_global_sk' ),
 			'globalSkAlwaysEnableURL' => admin_url( 'admin.php?page=style-kits' ),
 			'isContainer'             => Utils::is_container(),
@@ -225,11 +223,6 @@ final class Plugin {
 
 		array_unshift( $links, $settings_link );
 
-		if ( ! defined( 'ANG_PRO_VERSION' ) ) {
-			/* translators: %1$s: Link to Style Kits Pro. %2$s: Go Pro text. */
-			$links['go_pro'] = sprintf( '<a href="%1$s" style="color: #5c32b6;font-weight: 700;" target="_blank" class="ang-plugins-gopro">%2$s</a>', esc_url( Utils::get_pro_link() ), esc_html__( 'Go Pro', 'analogwp-templates' ) );
-		}
-
 		return $links;
 	}
 
@@ -253,6 +246,7 @@ final class Plugin {
 		require_once ANG_PLUGIN_DIR . 'inc/Consumer.php';
 		require_once ANG_PLUGIN_DIR . 'inc/admin/Notice.php';
 		require_once ANG_PLUGIN_DIR . 'inc/admin/Notices.php';
+		require_once ANG_PLUGIN_DIR . 'inc/class-sunset.php';
 		require_once ANG_PLUGIN_DIR . 'inc/admin/Delta_Promo.php';
 		require_once ANG_PLUGIN_DIR . 'inc/Utils.php';
 		require_once ANG_PLUGIN_DIR . 'inc/api/class-remote.php';
@@ -260,8 +254,6 @@ final class Plugin {
 		require_once ANG_PLUGIN_DIR . 'inc/class-analog-importer.php';
 		require_once ANG_PLUGIN_DIR . 'inc/elementor/Google_Fonts.php';
 		require_once ANG_PLUGIN_DIR . 'inc/class-elementor.php';
-		require_once ANG_PLUGIN_DIR . 'inc/class-tracker.php';
-		require_once ANG_PLUGIN_DIR . 'inc/class-cron.php';
 
 		require_once ANG_PLUGIN_DIR . 'inc/elementor/Reset_Default_Style_Trait.php';
 		require_once ANG_PLUGIN_DIR . 'inc/elementor/trait-document.php';
@@ -282,13 +274,13 @@ final class Plugin {
 		require_once ANG_PLUGIN_DIR . 'inc/Core/Util/Migration.php';
 		require_once ANG_PLUGIN_DIR . 'inc/elementor/kit/tabs/Theme_Style_Kits.php';
 
-		if ( ! defined( 'ANG_PRO_VERSION' ) ) {
-			require_once ANG_PLUGIN_DIR . 'inc/elementor/Promotions.php';
-		}
-
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			require_once ANG_PLUGIN_DIR . 'inc/cli/commands.php';
 		}
+
+		// Features formerly in Style Kits Pro.
+		require_once ANG_PLUGIN_DIR . 'inc/pro/class-features.php';
+		\Analog\Pro\Features::load();
 	}
 
 	/**

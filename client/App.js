@@ -4,7 +4,7 @@ import { getSettings, markFavorite, requestTemplateList } from './api';
 import ThemeContext, { Theme } from './contexts/ThemeContext';
 import Header from './Header';
 import Notifications from './Notifications';
-import { getTime, getPageComponents, hasProTemplates } from './utils';
+import { getTime, getPageComponents } from './utils';
 const { apiFetch } = wp;
 import 'regenerator-runtime/runtime';
 
@@ -162,14 +162,11 @@ class App extends React.Component {
 			showing_favorites: false,
 			archive: [], // holds template archive temporarily for filter/favorites, includes all templates, never set on it.
 			blockArchive: [], // same as archive above just for blocks.
-			showFree: true,
-			showPro: true,
 			group: true,
 			activeKit: false,
 			installedKits: AGWP.installed_kits || {},
 			tab: AGWP.isContainer ? initialContainerTab : 'blocks',
 			blocksTab: AGWP.isContainer ? 'all-patterns' : 'all-blocks',
-			hasPro: false,
 			settings: {
 				ang_sync_colors: true,
 			},
@@ -215,22 +212,15 @@ class App extends React.Component {
 		window.addEventListener( 'hashchange', this.switchTabs, false );
 		window.addEventListener( 'DOMContentLoaded', this.switchTabs, false );
 
-		if ( window.localStorage.getItem( 'analog::show-free' ) === 'false' ) {
-			this.setState( {
-				showFree: false,
-			} );
-		}
-
-		if ( window.localStorage.getItem( 'analog::show-pro' ) === 'false' ) {
-			this.setState( {
-				showPro: false,
-			} );
-		}
-
 		if ( window.localStorage.getItem( 'analog::group-kit' ) === 'false' ) {
 			this.setState( {
 				group: false,
 			} );
+		}
+
+		// The cloud library is retired: nothing to fetch.
+		if ( AGWP.libraryRetired ) {
+			return;
 		}
 
 		this.setState( {
@@ -247,7 +237,6 @@ class App extends React.Component {
 			blockArchive: library.blocks,
 			count: library.templates.length,
 			timestamp: templates.timestamp,
-			hasPro: hasProTemplates( library.templates ),
 			styleKits: library.stylekits,
 			blocks: library.blocks,
 			syncing: false,
@@ -459,11 +448,27 @@ class App extends React.Component {
 										dispatch: action => this.setState( action ),
 									} }
 								>
-									<Header />
+									{ ! AGWP.libraryRetired && <Header /> }
+
+									{ AGWP.librarySunset && (
+										<div
+											className="ang-sunset-banner"
+											role="status"
+											style={ {
+												margin: '20px 24px 0',
+												padding: '10px 16px',
+												borderLeft: '4px solid #5c32b6',
+												background: '#fff',
+												fontSize: '14px',
+											} }
+										>
+											{ AGWP.librarySunset }
+										</div>
+									) }
 
 									<div className="analogwp-content">
 										<div className="ang-container">
-											{ getPageComponents( this.state ) }
+											{ ! AGWP.libraryRetired && getPageComponents( this.state ) }
 										</div>
 									</div>
 								</AnalogContext.Provider>
