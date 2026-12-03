@@ -19,7 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 function register_menu() {
 	$permission = 'manage_options';
 	if ( has_filter( 'ang_user_roles_enabled', '__return_true' ) ) {
-		$permission = 'read';
+		// Same capability the library import endpoints require; User Roles can still hide it per role.
+		$permission = 'edit_posts';
 	}
 
 	$menu_slug = 'analogwp_templates';
