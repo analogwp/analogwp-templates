@@ -67,8 +67,10 @@ function restrict_rest_routes( $result, $server, $request ) {
 
 	if (
 		( $dashboard && $editor ) ||
+		// The library's Styles tab is on both screens, so either setting blocks Style Kit imports.
+		'/agwp/v1/import/kit' === $route ||
 		( $dashboard && ( $is_library_block || '/agwp/v1/import/elementor/direct' === $route ) ) ||
-		( $editor && ( $is_editor_block || '/agwp/v1/import/elementor' === $route ) )
+		( $editor && ( $is_editor_block || '/agwp/v1/import/elementor' === $route || '/agwp/v1/tokens/save' === $route ) )
 	) {
 		return new WP_Error(
 			'rest_forbidden',
