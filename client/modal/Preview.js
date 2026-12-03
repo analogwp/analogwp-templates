@@ -93,11 +93,9 @@ const Preview = ( props ) => {
 					</Button>
 				</a>
 
-				{ ! ( props.template.is_pro && AGWP.license.status !== 'valid' ) && (
-					<Button isPrimary onClick={ onRequestImport }>
-						{ props.insertText || __( 'Import Template', 'analogwp-templates' ) }
-					</Button>
-				) }
+				<Button isPrimary onClick={ onRequestImport }>
+					{ props.insertText || __( 'Import Template', 'analogwp-templates' ) }
+				</Button>
 			</div>
 
 			{ loading && <Img

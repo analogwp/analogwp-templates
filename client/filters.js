@@ -33,12 +33,6 @@ class Filters extends React.Component {
 			{ value: 'popular', label: __( 'Popular', 'analogwp-templates' ) },
 		];
 
-		const productTypeOptions = [
-			{ value: 'all', label: __( 'Both Free and Pro', 'analogwp-templates' ) },
-			{ value: 'pro', label: __( 'Pro', 'analogwp-templates' ) },
-			{ value: 'free', label: __( 'Free', 'analogwp-templates' ) },
-		];
-
 		const showingKit = ( this.context.state.group && this.context.state.activeKit );
 		return (
 			<ThemeConsumer>
@@ -105,35 +99,6 @@ class Filters extends React.Component {
 											}}
 										/>
 									) }
-									{ AGWP.license.status !== 'valid' && <SelectControl
-											id="product-type"
-											options={ productTypeOptions }
-											onChange={ value => {
-
-												let pro = false;
-												let free = false;
-
-												if (value === 'all') {
-													pro = true;
-													free = true;
-												} else if (value === 'pro') {
-													pro = true;
-													free = false;
-												} else if (value === 'free') {
-													pro = false;
-													free = true;
-												}
-
-												this.context.dispatch( {
-													showFree: free,
-													showPro: pro
-												} );
-
-												window.localStorage.setItem( 'analog::show-free', free );
-												window.localStorage.setItem( 'analog::show-pro', pro );
-											} }
-										/>
-									}
 										<SelectControl
 											id="sort"
 											options={ sortOptions }

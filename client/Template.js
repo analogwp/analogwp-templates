@@ -8,8 +8,6 @@ const { __ } = wp.i18n;
 const { Button, Card, CardBody, CardFooter } = wp.components;
 
 const Template = ( { template, setModalContent, importLayout, favorites, makeFavorite } ) => {
-	const isValid = ( isPro ) => ! ( isPro && AGWP.license.status !== 'valid' );
-
 	const fallbackImage = AGWP.pluginURL + 'assets/img/placeholder.svg';
 
 	return (
@@ -26,16 +24,9 @@ const Template = ( { template, setModalContent, importLayout, favorites, makeFav
 							<Button isSecondary className="black-transparent" onClick={ () => setModalContent( template ) }>
 								{ __( 'Preview', 'analogwp-templates' ) }
 							</Button>
-							{ ! isValid( template.is_pro ) && (
-								<a className="ang-promo" href="https://analogwp.com/style-kits-pro/?utm_medium=plugin&utm_source=library&utm_campaign=style+kits+pro" target="_blank">
-									<Button isPrimary>{ __( 'Go Pro', 'analogwp-templates' ) }</Button>
-								</a>
-							) }
-							{ isValid( template.is_pro ) && (
-								<Button isPrimary onClick={ () => importLayout( template ) }>
-									{ __( 'Import', 'analogwp-templates' ) }
-								</Button>
-							) }
+							<Button isPrimary onClick={ () => importLayout( template ) }>
+								{ __( 'Import', 'analogwp-templates' ) }
+							</Button>
 						</div>
 
 						<button
@@ -60,9 +51,6 @@ const Template = ( { template, setModalContent, importLayout, favorites, makeFav
 								</div>
 							) }
 						</span>
-						{ template.is_pro && (
-							<span className="pro">{ __( 'Pro', 'analogwp-templates' ) }</span>
-						) }
 					</div>
 				</CardFooter>
 			</Card>

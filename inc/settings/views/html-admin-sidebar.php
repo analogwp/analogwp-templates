@@ -28,9 +28,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 		<ul class="feature-list">
 			<li><a href="https://analogwp.com/docs/?utm_source=plugin&utm_medium=referral&utm_campaign=settings-sidebar" target="_blank"><?php esc_html_e( 'Documentation', 'analogwp-templates' ); ?></a></li>
-			<?php if ( ! class_exists( '\AnalogPro\Plugin' ) ) : ?>
-			<li><a href="https://analogwp.com/style-kits-pro/?utm_source=plugin&utm_medium=referral&utm_campaign=settings-sidebar" target="_blank"><?php esc_html_e( 'Explore Style Kits PRO Features', 'analogwp-templates' ); ?></a></li>
-			<?php endif; ?>
 		</ul>
 	</div>
 
@@ -39,10 +36,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<h3>🙋 <?php esc_html_e( 'Looking for help or have a feature request?', 'analogwp-templates' ); ?></h3>
 		</div>
 		<div class="action-buttons">
-			<?php if ( Utils::has_pro() ) : ?>
-				<a class="button button-secondary" href="<?php echo esc_url( admin_url( 'admin.php?page=analogwp_templates-account' ) ); ?>"><?php esc_html_e( 'Account', 'analogwp-templates' ); ?></a>
-			<?php endif; ?>
-			<a class="button button-secondary" href="<?php echo esc_url( admin_url( 'admin.php?page=analogwp_templates-contact' ) ); ?>"><?php esc_html_e( 'Create a Support Request', 'analogwp-templates' ); ?></a>
+			<a class="button button-secondary" href="https://analogwp.com/support/?utm_source=plugin&utm_medium=referral&utm_campaign=settings-help" target="_blank"><?php esc_html_e( 'Create a Support Request', 'analogwp-templates' ); ?></a>
 			<a class="button button-secondary" href="https://analogwp.com/docs/?utm_source=plugin&utm_medium=referral&utm_campaign=settings-help" target="_blank"><?php esc_html_e( 'Visit Documentation', 'analogwp-templates' ); ?></a>
 		</div>
 	</div>

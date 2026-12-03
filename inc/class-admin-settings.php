@@ -52,7 +52,6 @@ class Admin_Settings {
 			$settings[] = include 'settings/class-settings-misc.php';
 			$settings[] = include 'settings/class-settings-extensions.php';
 			$settings[] = include 'settings/class-settings-version-control.php';
-			$settings[] = include 'settings/class-settings-gopro.php';
 
 			self::$settings = apply_filters( 'ang_get_settings_pages', $settings ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 		}
@@ -428,41 +427,6 @@ class Admin_Settings {
 							<?php endif; ?>
 							<?php wp_nonce_field( 'ang_nonce', 'ang_nonce' ); ?>
 							<input type="submit" class="<?php echo esc_attr( $value['class'] ); ?>" name="<?php echo esc_attr( $value['id'] ); ?>" value="<?php echo esc_attr( $option_value ); ?>"/>
-						</td>
-					</tr>
-					<?php
-					break;
-				case 'license_text':
-					$option_value = $value['value'];
-
-					?>
-					<tr valign="top">
-						<th scope="row" class="titledesc">
-							<label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo wp_kses_post( $tooltip_html ); ?></label>
-						</th>
-						<td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
-							<?php if ( ! empty( $option_value ) ) : ?>
-								<input
-								name="<?php echo esc_attr( $value['id'] ); ?>"
-								id="<?php echo esc_attr( $value['id'] ); ?>"
-								type="password"
-								value="<?php echo esc_attr( str_repeat( '*', strlen( $option_value ) ) ); ?>"
-								readonly="readonly"
-								disabled
-								<?php echo wp_kses_post( $custom_attributes_html ); ?>
-								/><?php echo esc_html( $value['suffix'] ); ?>
-							<?php else : ?>
-							<input
-								name="<?php echo esc_attr( $value['id'] ); ?>"
-								id="<?php echo esc_attr( $value['id'] ); ?>"
-								type="text"
-								style="<?php echo esc_attr( $value['css'] ); ?>"
-								value="<?php echo esc_attr( $option_value ); ?>"
-								class="<?php echo esc_attr( $value['class'] ); ?>"
-								placeholder="<?php echo esc_attr( $value['placeholder'] ); ?>"
-								<?php echo wp_kses_post( $custom_attributes_html ); ?>
-								/><?php echo esc_html( $value['suffix'] ); ?> <?php echo wp_kses_post( $description ); ?>
-							<?php endif; ?>
 						</td>
 					</tr>
 					<?php

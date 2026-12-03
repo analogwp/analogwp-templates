@@ -162,7 +162,7 @@ class Remote extends Base {
 	 * Get Block content.
 	 *
 	 * @param int      $block_id    Block ID.
-	 * @param string   $license     Customer license.
+	 * @param string   $license     Unused, kept for compatibility.
 	 * @param string   $method      Whether being imported from Elementor, or library.
 	 * @param int|bool $site_id     Site ID to fetch Remote template from.
 	 * @return mixed|\WP_Error
@@ -179,12 +179,10 @@ class Remote extends Base {
 		$body_args = array_merge(
 			$body_args,
 			array(
-				'license' => $license,
 				'url'     => home_url(),
 				'method'  => $method,
 				'site_id' => $site_id,
-			),
-			Utils::get_freemius_product_query_data()
+			)
 		);
 
 		$response = wp_remote_get(
@@ -235,11 +233,9 @@ class Remote extends Base {
 		$body_args = array_merge(
 			$body_args,
 			array(
-				'license' => Utils::get_license_key(),
 				'url'     => home_url(),
 				'site_id' => $kit['site_id'],
-			),
-			Utils::get_freemius_product_query_data()
+			)
 		);
 
 		$request = wp_remote_get(
@@ -262,7 +258,7 @@ class Remote extends Base {
 	 * Get a single template content.
 	 *
 	 * @param int      $template_id Template ID.
-	 * @param string   $license Customer license.
+	 * @param string   $license Unused, kept for compatibility.
 	 * @param string   $method Whether being imported from Elementor, library, or page.
 	 * @param int|bool $site_id Site ID to fetch Remote template from.
 	 * @return mixed|\WP_Error
@@ -274,12 +270,10 @@ class Remote extends Base {
 		$body_args = array_merge(
 			$body_args,
 			array(
-				'license' => $license,
 				'url'     => home_url(),
 				'method'  => $method,
 				'site_id' => $site_id,
-			),
-			Utils::get_freemius_product_query_data()
+			)
 		);
 
 		$response = wp_remote_get(

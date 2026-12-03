@@ -1319,14 +1319,11 @@ class Typography extends Module {
 		);
 
 		$bg_presets = array(
-			'none'     => __( 'None', 'analogwp-templates' ),
-			'light-bg' => __( 'Light Background', 'analogwp-templates' ),
-			'dark-bg'  => __( 'Dark background', 'analogwp-templates' ),
+			'none'      => __( 'None', 'analogwp-templates' ),
+			'light-bg'  => __( 'Light Background', 'analogwp-templates' ),
+			'dark-bg'   => __( 'Dark background', 'analogwp-templates' ),
+			'accent-bg' => __( 'Accent Background', 'analogwp-templates' ),
 		);
-
-		if ( Utils::has_pro() ) {
-			$bg_presets['accent-bg'] = __( 'Accent Background', 'analogwp-templates' );
-		}
 
 		$element->add_control(
 			'ang_container_bg_preset',

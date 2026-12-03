@@ -165,15 +165,10 @@ final class Plugin {
 			'ajaxurl'                 => admin_url( 'admin-ajax.php' ),
 			'favorites'               => $favorites,
 			'blockFavorites'          => $block_favorites,
-			'isPro'                   => Utils::is_pro(),
 			'version'                 => ANG_VERSION,
 			'elementorURL'            => admin_url( 'edit.php?post_type=elementor_library' ),
 			'debugMode'               => ( defined( 'ANALOG_DEV_DEBUG' ) && ANALOG_DEV_DEBUG ),
 			'pluginURL'               => ANG_PLUGIN_URL,
-			'license'                 => Utils::has_pro() ? array(
-				'status'  => Utils::get_license_status(),
-				'message' => get_transient( 'ang_license_message' ),
-			) : false,
 			'installed_kits'          => Utils::imported_remote_kits(),
 			'globalKit'               => array(
 				array(
@@ -225,11 +220,6 @@ final class Plugin {
 
 		array_unshift( $links, $settings_link );
 
-		if ( ! defined( 'ANG_PRO_VERSION' ) ) {
-			/* translators: %1$s: Link to Style Kits Pro. %2$s: Go Pro text. */
-			$links['go_pro'] = sprintf( '<a href="%1$s" style="color: #5c32b6;font-weight: 700;" target="_blank" class="ang-plugins-gopro">%2$s</a>', esc_url( Utils::get_pro_link() ), esc_html__( 'Go Pro', 'analogwp-templates' ) );
-		}
-
 		return $links;
 	}
 
@@ -279,10 +269,6 @@ final class Plugin {
 		require_once ANG_PLUGIN_DIR . 'inc/elementor/kit/Kits_List_Table.php';
 		require_once ANG_PLUGIN_DIR . 'inc/Core/Util/Migration.php';
 		require_once ANG_PLUGIN_DIR . 'inc/elementor/kit/tabs/Theme_Style_Kits.php';
-
-		if ( ! defined( 'ANG_PRO_VERSION' ) ) {
-			require_once ANG_PLUGIN_DIR . 'inc/elementor/Promotions.php';
-		}
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			require_once ANG_PLUGIN_DIR . 'inc/cli/commands.php';

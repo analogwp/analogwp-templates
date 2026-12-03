@@ -9,7 +9,6 @@ import { isOlderVersion } from './helpers/validate';
 import CustomModal from './Modal';
 import ImportTemplate from './popups/ImportTemplate';
 import Template from './Template';
-import ProModal from './ProModal';
 
 const { __ } = wp.i18n;
 
@@ -110,7 +109,7 @@ const TemplatesContainer = styled.div`
 				transform: translateX(20px);
 			}
 
-			+ button, + .ang-promo {
+			+ button {
 				margin-top: 10px;
 				text-decoration: none;
 			}
@@ -292,29 +291,6 @@ class Templates extends React.Component {
 		} );
 	}
 
-	/**
-	 * Determine if current user can import template.
-	 * Mainly to check pro template capabilities.
-	 *
-	 * @param {object} template Template data.
-	 * @return {boolean} True if Pro and license is valid, else false.
-	 */
-	canImportTemplate = ( template ) => {
-		if ( ! template ) {
-			template = this.state.template;
-		}
-
-		if ( ! template.is_pro ) {
-			return true;
-		}
-
-		if ( template.is_pro && AGWP.license.status === 'valid' ) {
-			return true;
-		}
-
-		return false;
-	}
-
 	importLayout = ( template ) => {
 		if ( ! template ) {
 			template = this.state.template;
@@ -337,7 +313,6 @@ class Templates extends React.Component {
 		return (
 			<TemplatesContainer
 				className={ classnames( {
-					hide: ( this.state.template && this.state.showingModal && ! this.canImportTemplate() ),
 					'preview-active': this.context.state.isOpen,
 				} ) }
 			>
@@ -349,7 +324,7 @@ class Templates extends React.Component {
 					/>
 				) }
 
-				{ ( ( this.state.template !== null ) && this.canImportTemplate() && this.state.showingModal ) && (
+				{ ( ( this.state.template !== null ) && this.state.showingModal ) && (
 					<ImportTemplate
 						onRequestClose={ () => this.resetState() }
 						state={ this.state }
@@ -357,10 +332,6 @@ class Templates extends React.Component {
 						handler={ this.handler }
 						getStyleKitInfo={ this.getStyleKitInfo }
 					/>
-				) }
-
-				{ AGWP.license.status !== 'valid' && (
-					<ProModal />
 				) }
 
 				{ ! this.context.state.isOpen && this.context.state.templates.length < 1 && (
@@ -374,27 +345,8 @@ class Templates extends React.Component {
 						makeFavorite={ this.makeFavorite }
 					/>
 				) : (
-					<ul
-						className={ classnames( 'templates-list', {
-							hide: ( this.state.template && this.state.showingModal && ! this.canImportTemplate() ),
-						} ) }
-					>
+					<ul className="templates-list">
 						{ ! this.context.state.isOpen && this.context.state.count >= 1 && this.context.state.templates.map( template => {
-							if ( AGWP.license.status !== 'valid' ) {
-
-								let isPro = this.context.state.showFree === false && this.context.state.showPro === true &&
-									Boolean(template.is_pro) === true;
-
-								let isFree = this.context.state.showFree === true && this.context.state.showPro === false &&
-									Boolean(template.is_pro) === false;
-
-								let isAll = this.context.state.showFree === true && this.context.state.showPro === true;
-
-								if ( !( isPro || isFree || isAll) ) {
-									return;
-								}
-							}
-
 							return (
 								<Template
 									key={ `${template.id}-${template.site_id}` }
