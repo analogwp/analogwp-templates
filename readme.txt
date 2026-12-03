@@ -146,6 +146,7 @@ The Version Control settings ask the WordPress.org plugin directory for the list
 * Fix: Role restrictions now also apply to library imports through the REST API
 * Fix: "Deactivate SK Panels" now also hides the Shadows panel
 * Removed: Usage data tracking, Starter Kits section, licensing and upgrade prompts
+* Removed: Freemius free-trial promotion notice
 
 = 2.7.0 =
 * New: Introducing Delta, from the Style Kits team, in the settings sidebar

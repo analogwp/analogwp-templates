@@ -317,6 +317,17 @@ if ( ! function_exists( 'sk_fs' ) ) {
 			return ANG_PLUGIN_DIR . 'assets/img/analog.svg';
 		}
 	);
+	// There are no paid plans; never show Freemius's trial promotion (sites may still have an old trial flag stored).
+	sk_fs()->add_filter( 'show_trial', '__return_false' );
+	// And drop one Freemius already saved, which would otherwise stay until dismissed.
+	add_action(
+		'admin_init',
+		static function () {
+			if ( sk_fs()->is_in_trial_promotion() ) {
+				sk_fs()->remove_sticky( 'trial_promotion' );
+			}
+		}
+	);
 	// Signal that SDK was initiated.
 	do_action( 'sk_fs_loaded' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 }
