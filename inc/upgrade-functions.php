@@ -393,6 +393,11 @@ function version_1_9_3_upgrades() {
 			$existing_controls = $kit_raw_settings[ $control_key ];
 			$control           = $kit->get_controls( $control_key );
 
+			// Control not registered (e.g. its panel is hidden in Deactivate SK Panels); keep the saved value.
+			if ( empty( $control['default'] ) || ! is_array( $control['default'] ) ) {
+				continue;
+			}
+
 			$default_controls = $control['default'];
 			$updated_settings = $default_controls;
 
@@ -458,6 +463,11 @@ function version_1_9_5_upgrades() {
 
 			$existing_controls = $kit_raw_settings[ $control_key ];
 			$control           = $kit->get_controls( $control_key );
+
+			// Control not registered (e.g. its panel is hidden in Deactivate SK Panels); keep the saved value.
+			if ( empty( $control['default'] ) || ! is_array( $control['default'] ) ) {
+				continue;
+			}
 
 			$default_controls = $control['default'];
 			$updated_settings = $default_controls;
