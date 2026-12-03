@@ -23,10 +23,9 @@ Style Kits creates the foundation for a design framework that will help you crea
 
 ### Library of Theme Style Presets
 
-Get an unfair design advantage by importing read-made theme style presets for pre-configured  typography, colors, spacing and more. Give your Elementor website a completely different look in just a few clicks.
+Get an unfair design advantage by importing ready-made theme style presets for pre-configured typography, colors, spacing and more. Give your Elementor website a completely different look in just a few clicks.
 
 - Use them as a starting point, customise them or create your own.
-- Outer Section Padding
 - Override your global theme styles on specific pages, with another theme style preset
 - Import and export style presets across sites.
 
@@ -82,9 +81,7 @@ Delta replaces your current theme, so it is best for a new site or a planned reb
 
 == Installation ==
 
-This section describes how to install the plugin and get it working. e.g.
-
-1. Upload the plugin files to the `/wp-content/plugins/analogwp-templates` directory, or install the plugin through the WordPress plugins screen directly..
+1. Upload the plugin files to the `/wp-content/plugins/analogwp-templates` directory, or install the plugin through the WordPress plugins screen directly.
 2. Activate the plugin through the 'Plugins' screen in WordPress.
 3. Head to 'Style Kits' page from WordPress sidebar menu.
 
