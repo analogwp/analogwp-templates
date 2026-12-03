@@ -83,6 +83,7 @@ final class Plugin {
 		( new Consumer() )->register();
 		( new Notices() )->register();
 		( new Delta_Promo() )->register();
+		Sunset::register();
 		( new Google_Fonts() )->register();
 
 		// Migrations.
@@ -178,6 +179,8 @@ final class Plugin {
 			),
 			'adminURL'                => admin_url( 'admin.php?page=ang-settings&tab=general#global_kit' ),
 			'blockMediaURL'           => 'https://ss.analogwp.com/',
+			'librarySunset'           => ang_library_retired() ? Sunset::headline() . ' ' . Sunset::details() : Sunset::headline(),
+			'libraryRetired'          => ang_library_retired(),
 			'isGlobalSkEnabled'       => (bool) Options::get_instance()->get( 'use_global_sk' ),
 			'globalSkAlwaysEnableURL' => admin_url( 'admin.php?page=style-kits' ),
 			'isContainer'             => Utils::is_container(),
@@ -243,6 +246,7 @@ final class Plugin {
 		require_once ANG_PLUGIN_DIR . 'inc/Consumer.php';
 		require_once ANG_PLUGIN_DIR . 'inc/admin/Notice.php';
 		require_once ANG_PLUGIN_DIR . 'inc/admin/Notices.php';
+		require_once ANG_PLUGIN_DIR . 'inc/class-sunset.php';
 		require_once ANG_PLUGIN_DIR . 'inc/admin/Delta_Promo.php';
 		require_once ANG_PLUGIN_DIR . 'inc/Utils.php';
 		require_once ANG_PLUGIN_DIR . 'inc/api/class-remote.php';

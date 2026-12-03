@@ -155,6 +155,11 @@ class Onboarding {
 			);
 		}
 
+		// The base kit comes from the cloud library.
+		if ( function_exists( 'ang_library_retired' ) && ang_library_retired() ) {
+			return $steps;
+		}
+
 		// Show this option in case of base kit is not imported.
 		$all_kits = method_exists( '\Analog\Utils', 'get_kits' ) ? \Analog\Utils::get_kits() : array();
 
@@ -514,6 +519,10 @@ class Onboarding {
 	 * @return bool
 	 */
 	private function import_base_kit() {
+		if ( function_exists( 'ang_library_retired' ) && ang_library_retired() ) {
+			return false;
+		}
+
 		$kit = array(
 			'id'             => 6491,
 			'title'          => 'Style Kit: Base',

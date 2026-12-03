@@ -127,9 +127,39 @@ final class Legacy_Pro {
 		self::$notice_shown = true;
 
 		printf(
-			'<div class="notice notice-info is-dismissible"><p><strong>%1$s</strong> %2$s</p></div>',
+			'<div class="notice notice-info is-dismissible"><p><strong>%1$s</strong> %2$s</p><p><strong>%3$s</strong> %4$s</p></div>',
 			esc_html__( 'Style Kits Pro has been deactivated.', 'analogwp-templates' ),
-			esc_html__( 'All of its features are now part of Style Kits, so you can safely delete the Pro plugin.', 'analogwp-templates' )
+			esc_html__( 'All of its features are now part of Style Kits, so you can safely delete the Pro plugin.', 'analogwp-templates' ),
+			esc_html( self::sunset_headline() ),
+			esc_html( self::sunset_details() )
 		);
+	}
+
+	/**
+	 * Sunset sentence, matching Analog\Sunset::headline().
+	 *
+	 * @return string
+	 */
+	private static function sunset_headline() {
+		if ( ang_library_retired() ) {
+			/* translators: %s: date the cloud library was retired. */
+			return sprintf( __( 'The Style Kits cloud library was retired on %s.', 'analogwp-templates' ), ang_library_sunset_date() );
+		}
+
+		/* translators: %s: date the cloud library is retired. */
+		return sprintf( __( 'The Style Kits cloud library will be retired on %s.', 'analogwp-templates' ), ang_library_sunset_date() );
+	}
+
+	/**
+	 * Follow-up sentence, matching Analog\Sunset::details().
+	 *
+	 * @return string
+	 */
+	private static function sunset_details() {
+		if ( ang_library_retired() ) {
+			return __( 'Your imported templates, blocks, patterns and Style Kits keep working.', 'analogwp-templates' );
+		}
+
+		return __( 'Until then you can keep importing templates, blocks, patterns and Style Kits. Anything you\'ve already imported stays on your site and keeps working after that date.', 'analogwp-templates' );
 	}
 }

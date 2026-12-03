@@ -76,6 +76,32 @@ class Remote extends Base {
 	}
 
 	/**
+	 * Library listing with no items, served once the library is retired.
+	 *
+	 * @return array
+	 */
+	public static function empty_library() {
+		return array(
+			'timestamp' => time(),
+			'library'   => array(
+				'templates'     => array(),
+				'blocks'        => array(),
+				'stylekits'     => array(),
+				'template_kits' => array(),
+			),
+		);
+	}
+
+	/**
+	 * Error returned for imports once the library is retired.
+	 *
+	 * @return \WP_Error
+	 */
+	public static function retired_error() {
+		return new \WP_Error( 'library_retired', \Analog\Sunset::headline() );
+	}
+
+	/**
 	 * Returns API endpoint for remote library, changes if container experiment is active.
 	 *
 	 * @return string
@@ -91,6 +117,11 @@ class Remote extends Base {
 	 * @return void
 	 */
 	public static function set_templates_info( $force_update = false ) {
+		if ( ang_library_retired() ) {
+			delete_transient( self::transient_key() );
+			return;
+		}
+
 		$transient = get_transient( self::transient_key() );
 
 		if ( ! $transient || $force_update ) {
@@ -107,6 +138,10 @@ class Remote extends Base {
 	 * @return array
 	 */
 	public function get_templates_info( $force_update = false ) {
+		if ( ang_library_retired() ) {
+			return self::empty_library();
+		}
+
 		if ( ! get_transient( self::transient_key() ) || $force_update ) {
 			self::set_templates_info( true );
 		}
@@ -121,6 +156,10 @@ class Remote extends Base {
 	 */
 	public static function request_remote_templates_info( $force_update ) {
 		global $wp_version;
+
+		if ( ang_library_retired() ) {
+			return self::empty_library();
+		}
 
 		$body_args = apply_filters( 'analog/api/get_templates/body_args', self::$api_call_args ); // @codingStandardsIgnoreLine
 
@@ -150,6 +189,10 @@ class Remote extends Base {
 	 * @return mixed|\WP_Error
 	 */
 	public function get_block_content( $block_id, $license, $method, $site_id ) {
+		if ( ang_library_retired() ) {
+			return self::retired_error();
+		}
+
 		$block_id = absint( $block_id );
 		$url      = self::url( ( Utils::is_container() ? 'v1/patterns/' : 'v1/blocks/' ) . $block_id );
 
@@ -204,6 +247,10 @@ class Remote extends Base {
 	 * @return array|mixed|object
 	 */
 	public function get_stylekit_data( $kit ) {
+		if ( ang_library_retired() ) {
+			return self::retired_error();
+		}
+
 		$url = self::url( 'v2/stylekits/' . absint( $kit['id'] ) );
 
 		global $wp_version;
@@ -242,6 +289,10 @@ class Remote extends Base {
 	 * @return mixed|\WP_Error
 	 */
 	public function get_template_content( $template_id, $license, $method = 'elementor', $site_id = false ) {
+		if ( ang_library_retired() ) {
+			return self::retired_error();
+		}
+
 		$url = self::url( 'v1/templates/' . absint( $template_id ) );
 
 		$body_args = apply_filters( 'analog/api/get_template_content/body_args', self::$api_call_args ); // @codingStandardsIgnoreLine

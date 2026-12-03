@@ -218,6 +218,11 @@ class App extends React.Component {
 			} );
 		}
 
+		// The cloud library is retired: nothing to fetch.
+		if ( AGWP.libraryRetired ) {
+			return;
+		}
+
 		this.setState( {
 			syncing: true,
 		} );
@@ -443,11 +448,27 @@ class App extends React.Component {
 										dispatch: action => this.setState( action ),
 									} }
 								>
-									<Header />
+									{ ! AGWP.libraryRetired && <Header /> }
+
+									{ AGWP.librarySunset && (
+										<div
+											className="ang-sunset-banner"
+											role="status"
+											style={ {
+												margin: '20px 24px 0',
+												padding: '10px 16px',
+												borderLeft: '4px solid #5c32b6',
+												background: '#fff',
+												fontSize: '14px',
+											} }
+										>
+											{ AGWP.librarySunset }
+										</div>
+									) }
 
 									<div className="analogwp-content">
 										<div className="ang-container">
-											{ getPageComponents( this.state ) }
+											{ ! AGWP.libraryRetired && getPageComponents( this.state ) }
 										</div>
 									</div>
 								</AnalogContext.Provider>
