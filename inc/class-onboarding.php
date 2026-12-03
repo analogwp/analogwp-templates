@@ -150,7 +150,8 @@ class Onboarding {
 				'description'   => __( 'Style Kits works best with Elementor Hello theme. This will replace your currently active theme', 'analogwp-templates' ),
 				'label_success' => __( 'Hello Elementor theme is installed and activated', 'analogwp-templates' ),
 				'label_failed'  => __( 'Failed to install and activate Hello Elementor', 'analogwp-templates' ),
-				'checked'       => true,
+				// Only preselected on a fresh site (a bundled Twenty* theme); never replace a chosen theme by default.
+				'checked'       => (bool) preg_match( '/^twenty[a-z-]+$/', $current_theme ),
 				'todo'          => ( ! in_array( $needle, array_keys( $themes ), true ) || $needle !== $current_theme ),
 			);
 		}
