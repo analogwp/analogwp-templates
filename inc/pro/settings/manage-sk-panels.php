@@ -45,9 +45,9 @@ class Manage_SK_Panels {
 	 * @return array
 	 */
 	public function get_settings( $settings = array() ) {
-		global $current_section;
+		global $ang_current_section;
 
-		if ( 'manage_sk_panels' === $current_section ) {
+		if ( 'manage_sk_panels' === $ang_current_section ) {
 			$settings = array(
 				array(
 					'title' => __( 'Deactivate Style Kits panels', 'analogwp-templates' ),
@@ -91,6 +91,7 @@ class Manage_SK_Panels {
 					'id'   => 'ang_sk_panels',
 				),
 				array(
+					/* translators: 1: opening link tag to the User Roles tab, 2: closing link tag. */
 					'desc'  => sprintf( __( 'If you are looking to hide Style Kits for your clients, you can also make use of the %1$sUser Roles Management%2$s.', 'analogwp-templates' ), '<a href="' . admin_url( 'admin.php?page=ang-settings&tab=uroles' ) . '">', '</a>' ),
 					'class' => 'ang-manage-sk-notice',
 					'type'  => 'content',
