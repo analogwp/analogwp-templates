@@ -122,7 +122,7 @@ class Onboarding {
 				'id'            => 'enable-el-container-experiment',
 				'label'         => __( 'Enable Elementor container feature', 'analogwp-templates' ),
 				'description'   => __( 'The latest Style Kits version works best with flexbox containers. We will enable the Containers feature in Elementor.', 'analogwp-templates' ),
-				'label_success' => __( 'Container feature is now active', 'analogwp-templates' ),
+				'label_success' => __( 'Elementor Container feature is active', 'analogwp-templates' ),
 				'label_failed'  => __( 'Failed to activate Elementor container experiment', 'analogwp-templates' ),
 				'checked'       => true,
 				'todo'          => ! did_action( 'elementor/loaded' ) || ( method_exists( '\Analog\Utils', 'is_elementor_container' ) && ! \Analog\Utils::is_elementor_container() ),
